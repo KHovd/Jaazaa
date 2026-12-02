@@ -1,0 +1,3106 @@
+<!DOCTYPE html>
+<html lang="mn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Сүлд Хийц ХХК • Жааз & Бэлэг Дурсгал</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@500;700;800;900&family=Playfair+Display:wght@600;700;800&family=Roboto+Slab:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --app-font: 'Inter', system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      font-family: var(--app-font);
+      background-color: #090d16;
+      color: #f8fafc;
+      margin: 0; padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    body.has-wallpaper {
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+    .studio-card {
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #facc15 0%, #eab308 55%, #ca8a04 100%);
+      color: #18181b;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(234, 179, 8, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+      cursor: pointer;
+    }
+    .gold-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .gold-btn:active { transform: translateY(0); }
+    .nav-pill {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .nav-pill:hover { background: rgba(51, 65, 85, 0.95); border-color: rgba(251, 191, 36, 0.55); }
+    .hover-pop-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .hover-pop-card:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 14px 28px rgba(251, 191, 36, 0.22);
+      z-index: 15;
+    }
+    .quick-edit-badge { display: none; }
+    body.edit-mode-active .quick-edit-badge { display: inline-flex; touch-action: manipulation; }
+    button, a, label, input, select, textarea { touch-action: manipulation; }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.25) rotate(18deg); }
+    }
+    @keyframes goldTextGlow {
+      0%, 100% { text-shadow: 0 0 12px rgba(251, 191, 36, 0.45), 0 0 28px rgba(245, 158, 11, 0.25); }
+      50% { text-shadow: 0 0 22px rgba(253, 224, 71, 0.9), 0 0 42px rgba(245, 158, 11, 0.65); }
+    }
+    @keyframes sparkleFloat {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.85; }
+      50% { transform: translateY(-3px) scale(1.15); opacity: 1; }
+    }
+    .brand-title-glow { animation: goldTextGlow 3.2s ease-in-out infinite; }
+    .star-sparkle { display: inline-block; animation: starTwinkle 2.4s ease-in-out infinite; pointer-events: none; }
+    .star-sparkle-delay-1 { animation-delay: 0.6s; }
+    .star-sparkle-delay-2 { animation-delay: 1.2s; }
+    .star-sparkle-delay-3 { animation-delay: 1.8s; }
+    .badge-sparkle { animation: sparkleFloat 2.8s ease-in-out infinite; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .drag-scroll-active { cursor: grabbing !important; user-select: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-zinc-950">
+
+  <div id="wallpaperBackdropOverlay" class="fixed inset-0 pointer-events-none z-0 bg-gradient-to-b from-slate-950/75 via-slate-950/65 to-slate-950/85"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-xl border-b border-amber-400/20">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand Logo & Title -->
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="relative shrink-0">
+          <div id="brandLogoContainer" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-500 to-yellow-600 p-0.5 shadow-lg shadow-amber-500/30 flex items-center justify-center overflow-hidden">
+            <img id="brandLogoImg" src="" alt="Сүлд Хийц" class="hidden w-full h-full object-cover rounded-[14px]" />
+            <span id="brandLogoFallback" class="text-zinc-950 font-black text-base sm:text-lg tracking-tighter">СХ</span>
+          </div>
+          <span class="star-sparkle text-amber-300 text-xs absolute -top-1.5 -right-1.5">✦</span>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 id="headerBrandTitle" class="brand-title-glow text-sm sm:text-lg font-black tracking-tight text-amber-300 truncate">
+              СҮЛД ХИЙЦ ХХК
+            </h1>
+            <span class="star-sparkle star-sparkle-delay-1 text-amber-300 text-xs sm:text-sm">✨</span>
+          </div>
+          <p id="headerBrandSubtitle" class="text-[11px] sm:text-xs text-zinc-300 truncate flex items-center gap-1">
+            <span>Ховд аймаг • Жааз &amp; Бэлэг дурсгалын урлан</span>
+            <span class="star-sparkle star-sparkle-delay-2 text-amber-400 text-[10px]">★</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Action Pills -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- Social Platform Logo Buttons -->
+        <div id="headerSocialLinks" class="flex items-center gap-1 mr-0.5">
+          <a id="socialFacebookBtn" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" title="Facebook хуудас" class="w-8 h-8 rounded-full bg-[#1877F2]/20 hover:bg-[#1877F2]/40 border border-[#1877F2]/50 text-[#60a5fa] flex items-center justify-center transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+          </a>
+          <a id="socialInstagramBtn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram хуудас" class="w-8 h-8 rounded-full bg-pink-500/20 hover:bg-pink-500/40 border border-pink-400/50 text-pink-300 flex items-center justify-center transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          </a>
+          <a id="socialTiktokBtn" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" title="TikTok суваг" class="w-8 h-8 rounded-full bg-cyan-500/20 hover:bg-cyan-500/40 border border-cyan-400/50 text-cyan-300 flex items-center justify-center transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+          </a>
+          <a id="socialYoutubeBtn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" title="YouTube суваг" class="w-8 h-8 rounded-full bg-red-500/20 hover:bg-red-500/40 border border-red-400/50 text-red-400 flex items-center justify-center transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.45c-.94.25-1.69 1-1.94 1.94C2 8.9 2 12 2 12s0 3.1.42 4.81c.25.94 1 1.69 1.94 1.94 1.71.45 7.64.45 7.64.45s5.93 0 7.64-.45c.94-.25 1.69-1 1.94-1.94.42-1.71.42-4.81.42-4.81s0-3.1-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+          </a>
+        </div>
+
+        <button type="button" onclick="openCompanyIntroModal()" class="nav-pill px-3 py-1.5 text-xs font-semibold text-zinc-100 flex items-center gap-1.5">
+          <span>🏛️</span><span>Бидний тухай</span>
+        </button>
+        <button type="button" onclick="openInstallHelpModal()" class="nav-pill px-3 py-1.5 text-xs font-semibold text-sky-300 flex items-center gap-1.5">
+          <span>📲</span><span class="hidden sm:inline">Дэлгэцэнд суулгах</span><span class="sm:hidden">Суулгах</span>
+        </button>
+        <button type="button" onclick="openWallpaperModal()" class="nav-pill px-3 py-1.5 text-xs font-semibold text-amber-200 flex items-center gap-1.5">
+          <span>🎨</span><span class="hidden sm:inline">Арын фон</span>
+        </button>
+        <button type="button" id="toggleEditModeBtn" onclick="requestProtectedAction('editMode')" class="nav-pill px-3 py-1.5 text-xs font-semibold text-emerald-300 flex items-center gap-1.5">
+          <span>✏️</span><span id="editModeBtnLabel">Засах</span>
+        </button>
+        <button type="button" onclick="requestProtectedAction('orders')" class="nav-pill px-3 py-1.5 text-xs font-semibold text-purple-300 flex items-center gap-1.5">
+          <span>📋</span><span class="hidden md:inline">Захиалгын түүх</span><span class="md:hidden">Түүх</span>
+          <span id="orderCountBadge" class="px-1.5 py-0.2 rounded-full bg-purple-500/30 text-purple-200 text-[10px] font-bold">0</span>
+        </button>
+        <button type="button" onclick="requestProtectedAction('admin')" class="gold-btn px-3.5 py-1.5 rounded-full text-xs flex items-center gap-1.5">
+          <span>⚙️</span><span>Админ</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Edit Mode Banner -->
+    <div id="editModeBanner" class="hidden bg-emerald-500/20 border-t border-emerald-400/40 px-4 py-1.5 text-center text-xs text-emerald-200 flex flex-wrap items-center justify-center gap-3">
+      <span>🛠️ <strong>Шууд засварлах горим идэвхтэй:</strong> Аль ч жааз эсвэл барааны <strong>«+»</strong> товч дээр дарж шууд зургийг нь солих, нэмэх, үнэ засах боломжтой.</span>
+      <button type="button" onclick="exitEditMode()" class="px-2.5 py-0.5 rounded-full bg-emerald-400 text-zinc-950 font-bold text-[11px]">Дуусгах</button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-6">
+
+    <!-- 0. PROMOTION & SPECIAL OFFER ANNOUNCEMENT BANNER -->
+    <section id="promoAnnouncementBanner" class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-500/25 via-rose-500/20 to-amber-500/25 border border-amber-400/50 p-3.5 sm:p-4 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-amber-400 text-zinc-950 flex items-center justify-center text-xl shrink-0 shadow-lg badge-sparkle">
+            🎉
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="promoBadgePercentDisplay" class="px-2 py-0.5 rounded-full bg-rose-500 text-white font-black text-[10px] uppercase tracking-wider">УРАМШУУЛАЛ</span>
+              <h2 id="promoBannerTitleDisplay" class="text-sm sm:text-base font-black text-amber-300 truncate">
+                Онцгой урамшуулал зарлагдлаа! ✨
+              </h2>
+              <span id="promoDateRangeBadge" class="hidden px-2 py-0.5 rounded-full bg-zinc-950/80 border border-amber-400/40 text-amber-200 font-mono text-[10px] font-bold"></span>
+            </div>
+            <p id="promoBannerTextDisplay" class="text-xs text-zinc-100 mt-0.5 leading-relaxed">
+              Бүх бэлэг дурсгал, бэлэн бүтээгдэхүүнд урамшуулалт хямдрал зарлагдлаа!
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="requestProtectedAction('admin')" class="quick-edit-badge items-center gap-1 px-3 py-1.5 rounded-full bg-amber-400 text-zinc-950 font-extrabold text-xs shrink-0">
+          <span>✏️ Зар &amp; Хувь засах</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 1. SOUVENIRS & READY-MADE GIFTS SHOWCASE -->
+    <section class="studio-card rounded-3xl p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-base sm:text-lg font-extrabold text-amber-300 flex items-center gap-1.5">
+              <span>🎁 Бэлэг дурсгал &amp; Бэлэн бүтээгдэхүүн</span>
+              <span class="star-sparkle text-amber-300 text-sm">✦</span>
+            </h2>
+            <span class="badge-sparkle text-[10px] px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-400/30">Шинэ загварууд ✨</span>
+          </div>
+          <p class="text-xs text-zinc-300">Зураг дээр дарж томруулж харах, «+» товчоор захиалгадаа нэмэх боломжтой</p>
+        </div>
+
+        <button type="button" onclick="openQuickItemEditor('souvenir', null)" class="quick-edit-badge items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-500 text-zinc-950 font-extrabold text-xs shadow-lg hover:bg-emerald-400">
+          <span>+ Шинэ бараа нэмэх</span>
+        </button>
+      </div>
+
+      <div id="souvenirsScrollRow" class="flex items-stretch gap-3 overflow-x-auto pb-2 no-scrollbar cursor-grab">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE CUSTOM FRAME BUILDER & LIVE ORDER CALCULATOR -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT & CENTER COLUMN (8 cols): LARGE INTERACTIVE FRAME STUDIO (CLICK FRAME TO OPEN PICKERS) -->
+      <div class="lg:col-span-8 space-y-4">
+        <div class="studio-card rounded-3xl p-4 sm:p-6 flex flex-col items-center">
+          <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm sm:text-lg font-extrabold text-amber-300 flex items-center gap-1.5">
+                <span>🖼️ Бодит харагдац &amp; Хүрээний сонголт</span>
+                <span class="star-sparkle text-amber-300 text-xs">✨</span>
+              </h2>
+              <p id="selectedFrameSummaryLabel" class="text-xs text-zinc-300">№1 Алтай хээтэй улаан хүрэн</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="liveAspectBadge" class="px-3 py-1 rounded-full bg-zinc-800 text-amber-300 font-mono text-xs font-bold border border-amber-400/30">
+                30 × 40 см
+              </span>
+            </div>
+          </div>
+
+          <!-- Quick Trigger Buttons Above Frame -->
+          <div class="w-full grid grid-cols-2 gap-2.5 mb-3">
+            <button type="button" onclick="openModal('framePickerModal')" class="p-2.5 sm:p-3 rounded-2xl bg-zinc-900/95 hover:bg-amber-400/15 border border-amber-400/40 flex items-center justify-between gap-2 transition text-left cursor-pointer">
+              <div class="min-w-0">
+                <span class="block text-[10px] uppercase tracking-wider text-amber-300 font-bold">1. Гадна хүрээ</span>
+                <span id="quickBtnFrameName" class="block text-xs sm:text-sm font-extrabold text-white truncate">№1 Алтай хээтэй...</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-400 text-zinc-950 font-black text-[11px] shrink-0">Бүгд ▾</span>
+            </button>
+
+            <button type="button" onclick="openModal('matPickerModal')" class="p-2.5 sm:p-3 rounded-2xl bg-zinc-900/95 hover:bg-amber-400/15 border border-amber-400/40 flex items-center justify-between gap-2 transition text-left cursor-pointer">
+              <div class="min-w-0">
+                <span class="block text-[10px] uppercase tracking-wider text-amber-300 font-bold">2. Дотор хүрээ</span>
+                <span id="quickBtnMatName" class="block text-xs sm:text-sm font-extrabold text-white truncate">3.0 см • Цагаан</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-400 text-zinc-950 font-black text-[11px] shrink-0">Сонгох ▾</span>
+            </button>
+          </div>
+
+          <!-- Horizontal Smooth-Scrolling Frame Mouldings Carousel (Like Souvenirs) -->
+          <div class="w-full mb-3.5">
+            <div class="flex items-center justify-between mb-1.5 px-0.5">
+              <span class="text-[11px] font-bold text-amber-200/90">↔️ Хүрээнүүдийг хоёр тийш гүйлгэж шууд сонгоно уу:</span>
+              <button type="button" onclick="openQuickItemEditor('frame', null)" class="quick-edit-badge items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500 text-zinc-950 font-extrabold text-[11px] shadow">
+                <span>+ Хүрээ нэмэх</span>
+              </button>
+            </div>
+            <div id="framesHorizontalCarousel" class="flex items-stretch gap-2.5 overflow-x-auto py-1.5 px-0.5 no-scrollbar cursor-grab">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Extra Large Interactive Canvas Wrapper (Click frame to open Frame Picker) -->
+          <div id="liveCanvasWrapper" onclick="openModal('framePickerModal')" title="Хүрээ сонгох бол дээр нь дарна уу" class="w-full min-h-[380px] sm:min-h-[520px] max-h-[620px] rounded-2xl bg-zinc-950/90 border border-zinc-800 hover:border-amber-400/50 flex items-center justify-center p-2 sm:p-4 relative overflow-hidden cursor-pointer group transition">
+            <canvas id="liveFrameCanvas" class="w-full h-auto max-h-[580px] object-contain rounded shadow-2xl"></canvas>
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-zinc-950/85 border border-amber-400/40 text-amber-200 text-[11px] font-bold shadow-lg opacity-90 group-hover:opacity-100 pointer-events-none whitespace-nowrap">
+              👆 Хүрээн дээр дарж загвар сонгох
+            </div>
+          </div>
+
+          <!-- Upload Customer Photo into Frame -->
+          <div class="w-full mt-3.5 grid grid-cols-2 gap-2.5">
+            <label for="customerPhotoInput" class="gold-btn py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 cursor-pointer text-center">
+              <span>📷 Зургаа оруулах</span>
+            </label>
+            <input type="file" id="customerPhotoInput" accept="image/*" class="hidden" onchange="handleCustomerPhotoUpload(event)" />
+
+            <button type="button" onclick="clearCustomerPhoto()" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold border border-zinc-700">
+              Зураг арилгах
+            </button>
+          </div>
+          <p class="text-[11px] text-zinc-400 mt-2 text-center">
+            Хүрээн дээр дарж 23 төрлийн жаазнаас сонгох, өөрийн зургаа оруулж бодит харагдацыг шууд шалгаарай.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (4 cols): SIZE, GLASS/NO-GLASS, QUANTITY, PRICE & DIRECT ORDER -->
+      <div class="lg:col-span-4 space-y-4">
+        <div class="studio-card rounded-3xl p-4 sm:p-5 space-y-4">
+          <h2 class="text-sm sm:text-base font-extrabold text-amber-300 flex items-center gap-1.5">
+            <span>📐 3. Хэмжээ &amp; Сонголт</span>
+            <span class="star-sparkle star-sparkle-delay-3 text-amber-300 text-xs">✦</span>
+          </h2>
+
+          <!-- Quick Standard Sizes -->
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setPresetDimensions(20, 30)" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-400/20 border border-zinc-700 text-xs font-semibold">20×30</button>
+            <button type="button" onclick="setPresetDimensions(30, 40)" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-400/20 border border-zinc-700 text-xs font-semibold">30×40</button>
+            <button type="button" onclick="setPresetDimensions(40, 60)" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-400/20 border border-zinc-700 text-xs font-semibold">40×60</button>
+            <button type="button" onclick="setPresetDimensions(50, 70)" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-400/20 border border-zinc-700 text-xs font-semibold">50×70</button>
+            <button type="button" onclick="setPresetDimensions(60, 90)" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-amber-400/20 border border-zinc-700 text-xs font-semibold">60×90</button>
+          </div>
+
+          <!-- Custom Width x Height + Quantity -->
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Өргөн (см)</label>
+              <input type="number" id="frameWidthCmInput" value="30" min="10" max="300" oninput="recalculateAndRenderAll()" class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-sm font-bold text-white focus:border-amber-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Өндөр (см)</label>
+              <input type="number" id="frameHeightCmInput" value="40" min="10" max="300" oninput="recalculateAndRenderAll()" class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-sm font-bold text-white focus:border-amber-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Тоо ширхэг</label>
+              <input type="number" id="frameQuantityInput" value="1" min="1" max="500" oninput="recalculateAndRenderAll()" class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-sm font-bold text-amber-300 focus:border-amber-400 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Explicit Glass vs No-Glass Selector & Photo Print Option -->
+          <div class="space-y-2 pt-1">
+            <div>
+              <span class="block text-[11px] font-bold text-zinc-300 mb-1">🪟 Шилний сонголт:</span>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-zinc-900 border border-zinc-700 cursor-pointer font-bold">
+                  <input type="radio" name="glassOptionMode" value="with_glass" checked onchange="recalculateAndRenderAll()" class="accent-amber-400" />
+                  <span>🪟 Шилтэй</span>
+                </label>
+                <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-zinc-900 border border-zinc-700 cursor-pointer font-bold">
+                  <input type="radio" name="glassOptionMode" value="no_glass" onchange="recalculateAndRenderAll()" class="accent-amber-400" />
+                  <span>🚫 Шилгүй</span>
+                </label>
+              </div>
+            </div>
+
+            <label class="flex items-center justify-between p-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800 cursor-pointer">
+              <span class="text-xs font-medium text-zinc-200">🖨️ Доторх зургийг хэвлүүлэх</span>
+              <input type="checkbox" id="includePhotoPrintCheckbox" checked onchange="recalculateAndRenderAll()" class="w-4 h-4 accent-amber-400" />
+            </label>
+          </div>
+
+          <!-- Price Breakdown Box -->
+          <div class="p-3.5 rounded-2xl bg-zinc-950/90 border border-amber-400/30 space-y-1.5 text-xs">
+            <div class="flex justify-between text-zinc-300">
+              <span>Нэгж жаазны үнэ:</span>
+              <span id="unitFramePriceDisplay" class="font-bold text-white">0₮</span>
+            </div>
+            <div class="flex justify-between text-zinc-300">
+              <span>Жаазны нийт дүн (<span id="qtySummaryCount">1</span> ш):</span>
+              <span id="framesSubtotalDisplay" class="font-bold text-white">0₮</span>
+            </div>
+            <div class="flex justify-between text-zinc-300">
+              <span>Сонгосон бэлэг дурсгал:</span>
+              <span id="souvenirsSubtotalDisplay" class="font-bold text-amber-300">0₮</span>
+            </div>
+            <div class="border-t border-zinc-800 pt-2 mt-1 flex justify-between items-baseline">
+              <span class="text-sm font-extrabold text-white">НИЙТ ТӨЛБӨР:</span>
+              <span id="grandTotalDisplay" class="text-xl font-black text-amber-400">0₮</span>
+            </div>
+            <div class="flex justify-between items-center pt-1 text-[11px] bg-emerald-500/10 border border-emerald-400/30 rounded-lg px-2.5 py-1.5 text-emerald-300">
+              <span>Урьдчилгаа 80% (Захиалга баталгаажуулах):</span>
+              <span id="deposit80Display" class="font-black text-sm">0₮</span>
+            </div>
+          </div>
+
+          <!-- Customer Order Form -->
+          <div class="space-y-2.5 pt-2 border-t border-zinc-800">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">4. Захиалагчийн мэдээлэл &amp; Төлбөр</h3>
+
+            <div class="grid grid-cols-1 gap-2">
+              <input type="text" id="custNameInput" placeholder="Таны нэр *" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:border-amber-400 focus:outline-none" />
+              <input type="tel" id="custPhoneInput" placeholder="Утасны дугаар *" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:border-amber-400 focus:outline-none" />
+            </div>
+
+            <!-- Delivery Selector -->
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2 p-2 rounded-xl bg-zinc-900 border border-zinc-700 cursor-pointer">
+                <input type="radio" name="deliveryMode" value="pickup" checked onchange="toggleDeliveryAddressField()" class="accent-amber-400" />
+                <span>🏪 Очиж авах</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded-xl bg-zinc-900 border border-zinc-700 cursor-pointer">
+                <input type="radio" name="deliveryMode" value="delivery" onchange="toggleDeliveryAddressField()" class="accent-amber-400" />
+                <span>🚚 Хүргэлтээр</span>
+              </label>
+            </div>
+            <input type="text" id="custAddressInput" placeholder="Хүргүүлэх хаяг (Хот/Аймаг, баг, байр)..." class="hidden w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:border-amber-400 focus:outline-none" />
+
+            <!-- Bank Payment Card -->
+            <div class="p-3 rounded-2xl bg-amber-400/10 border border-amber-400/30 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-amber-300" id="displayBankName">ХААН БАНК</span>
+                <button type="button" onclick="copyBankAccountNumber()" class="px-2 py-0.5 rounded bg-amber-400 text-zinc-950 font-bold text-[11px]">Хуулах</button>
+              </div>
+              <div class="font-mono text-sm font-black text-white tracking-wider" id="displayBankAccount">5000000000</div>
+              <div class="text-[11px] text-zinc-300">Хүлээн авагч: <strong id="displayBankOwner">Сүлд Хийц ХХК</strong></div>
+            </div>
+
+            <!-- Payment Receipt Upload -->
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-900 border border-dashed border-amber-400/40">
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-zinc-200">🧾 Гүйлгээний баримт *</p>
+                <p id="receiptFileStatus" class="text-[11px] text-zinc-400 truncate">Урьдчилгаа 80% баримтаа хавсаргана уу</p>
+              </div>
+              <label for="paymentReceiptInput" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-xs font-bold text-amber-300 cursor-pointer text-center">
+                📎 Оруулах
+              </label>
+              <input type="file" id="paymentReceiptInput" accept="image/*" class="hidden" onchange="handleReceiptUpload(event)" />
+            </div>
+
+            <button type="button" id="submitOrderBtn" onclick="submitCustomerOrder()" class="gold-btn w-full py-3 rounded-2xl text-sm flex items-center justify-center gap-2">
+              <span>✅ Захиалга баталгаажуулах</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS                                                                -->
+  <!-- ===================================================================== -->
+
+  <!-- 0A. POPUP MODAL: OUTER FRAME MOULDING PICKER (OPENS ON CLICKING FRAME) -->
+  <div id="framePickerModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4" onclick="if(event.target===this) closeModal('framePickerModal')">
+    <div class="studio-card rounded-3xl p-4 sm:p-6 max-w-2xl w-full space-y-4 border border-amber-400/50 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 border-b border-zinc-800 pb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-amber-300 flex items-center gap-1.5">
+            <span>🖼️ 1. Жаазны хүрээ сонгох</span>
+            <span class="star-sparkle text-amber-300 text-xs">✨</span>
+          </h3>
+          <p class="text-[11px] text-zinc-400">Хүрээ дээр дарахад жааз шууд солигдож харагдана</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openQuickItemEditor('frame', null)" class="quick-edit-badge items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-500 text-zinc-950 font-extrabold text-xs shadow">
+            <span>+ Хүрээ нэмэх</span>
+          </button>
+          <button type="button" onclick="closeModal('framePickerModal')" class="w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold">✕</button>
+        </div>
+      </div>
+
+      <div id="frameMouldingGrid" class="flex-1 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-2.5 p-1">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-zinc-800">
+        <button type="button" onclick="closeModal('framePickerModal'); openModal('matPickerModal')" class="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-amber-300 font-bold text-xs">
+          🎨 Дотор хүрээ тохируулах →
+        </button>
+        <button type="button" onclick="closeModal('framePickerModal')" class="gold-btn px-5 py-2.5 rounded-xl text-xs">
+          Болсон ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 0B. POPUP MODAL: INNER MAT BOARD (PASSEPARTOUT) PICKER -->
+  <div id="matPickerModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4" onclick="if(event.target===this) closeModal('matPickerModal')">
+    <div class="studio-card rounded-3xl p-4 sm:p-6 max-w-xl w-full space-y-4 border border-amber-400/50 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 border-b border-zinc-800 pb-3">
+        <div>
+          <h3 class="text-base font-extrabold text-amber-300 flex items-center gap-1.5">
+            <span>🎨 2. Дотор хүрээ (Паспарту)</span>
+            <span class="star-sparkle star-sparkle-delay-2 text-amber-300 text-xs">✦</span>
+          </h3>
+          <p class="text-[11px] text-zinc-400">Загвар, өргөн, өнгө сонгох эсвэл өөрийн зураг оруулах</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openQuickItemEditor('mat', null)" class="quick-edit-badge items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500 text-zinc-950 font-extrabold text-[11px] shadow">
+            <span>+ Загвар</span>
+          </button>
+          <label class="relative inline-flex items-center cursor-pointer" title="Дотор хүрээ асаах/унтраах">
+            <input type="checkbox" id="matEnabledCheckbox" checked onchange="recalculateAndRenderAll()" class="sr-only peer" />
+            <div class="w-10 h-5 bg-zinc-700 rounded-full peer peer-checked:bg-amber-400 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+          </label>
+          <button type="button" onclick="closeModal('matPickerModal')" class="w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold">✕</button>
+        </div>
+      </div>
+
+      <div id="matControlsBody" class="space-y-3.5">
+        <div id="matStyleGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[220px] overflow-y-auto p-1"></div>
+
+        <div>
+          <div class="flex justify-between text-xs text-zinc-300 mb-1">
+            <span>Дотор хүрээний өргөн:</span>
+            <span id="matWidthCmLabel" class="font-bold text-amber-300">3.0 см</span>
+          </div>
+          <input type="range" id="matWidthSlider" min="1" max="8" step="0.5" value="3" oninput="recalculateAndRenderAll()" class="w-full accent-amber-400 cursor-pointer" />
+        </div>
+
+        <div>
+          <span class="block text-xs text-zinc-300 mb-1.5">Дан өнгө сонгох:</span>
+          <div id="matColorSwatches" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="pt-2 border-t border-zinc-800 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs text-zinc-300">Дотор хүрээний зургийг солих:</span>
+            <label for="matCustomPatternInput" class="px-3 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-200 text-xs font-bold cursor-pointer inline-block text-center">
+              📷 Зураг сонгох
+            </label>
+            <input type="file" id="matCustomPatternInput" accept="image/*" multiple class="hidden" onchange="handleMatPatternUpload(event)" />
+          </div>
+
+          <div id="matPatternThumbnails" class="flex flex-wrap gap-1.5"></div>
+
+          <div id="matPatternScaleRow" class="hidden space-y-1">
+            <div class="flex justify-between text-[11px] text-zinc-400">
+              <span>Жижиг зургийн хэмжээ:</span>
+              <span id="matPatternSizeLabel" class="text-amber-300 font-semibold">36 px</span>
+            </div>
+            <input type="range" id="matPatternSizeSlider" min="18" max="72" step="2" value="36" oninput="updateLiveFrameVisual()" class="w-full accent-amber-400" />
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="closeModal('matPickerModal')" class="gold-btn w-full py-2.5 rounded-xl text-xs">
+        Хадгалаад хаах ✓
+      </button>
+    </div>
+  </div>
+
+  <!-- 1. ADMIN PIN & 2FA TELEGRAM CODE GATE MODAL -->
+  <div id="pinGateModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('pinGateModal')">
+    <div class="studio-card rounded-3xl p-6 max-w-sm w-full text-center space-y-4 border border-amber-400/40">
+      <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center mx-auto text-2xl">🔐</div>
+      <h3 id="pinGateTitle" class="text-lg font-extrabold text-white">Админ баталгаажуулалт</h3>
+      <p id="pinGateSubtitle" class="text-xs text-zinc-300">Нууц кодоо оруулна уу</p>
+
+      <!-- Step 1: Admin PIN -->
+      <div id="pinStepOneBox" class="space-y-3">
+        <input type="password" id="pinGateInput" maxlength="12" placeholder="••••" onkeydown="if(event.key==='Enter') verifyAdminPinStepOne()" class="w-full text-center tracking-[0.4em] text-xl font-black py-3 rounded-2xl bg-zinc-950 border border-zinc-700 text-amber-300 focus:border-amber-400 focus:outline-none" />
+        <p id="pinErrorMsg" class="hidden text-xs text-rose-400 font-semibold">Нууц код буруу байна!</p>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closeModal('pinGateModal')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-300">Болих</button>
+          <button type="button" id="pinStepOneBtn" onclick="verifyAdminPinStepOne()" class="gold-btn py-2.5 rounded-xl text-xs">Үргэлжлүүлэх</button>
+        </div>
+      </div>
+
+      <!-- Step 2: 6-Digit Telegram One-Time Code -->
+      <div id="pinStepTwoBox" class="hidden space-y-3">
+        <div class="p-2.5 rounded-xl bg-sky-500/10 border border-sky-400/30 text-[11px] text-sky-200">
+          📲 Таны Telegram руу <strong>6 оронтой баталгаажуулах код</strong> илгээгдлээ. Тэр кодыг доор оруулна уу:
+        </div>
+        <input type="text" id="tgOtpInput" inputmode="numeric" maxlength="6" placeholder="000000" onkeydown="if(event.key==='Enter') verifyTelegramOtpStepTwo()" class="w-full text-center tracking-[0.35em] text-2xl font-black py-3 rounded-2xl bg-zinc-950 border border-sky-400/50 text-sky-300 focus:border-amber-400 focus:outline-none" />
+        <p id="otpErrorMsg" class="hidden text-xs text-rose-400 font-semibold">6 оронтой код буруу байна!</p>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closeModal('pinGateModal')" class="py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-300">Болих</button>
+          <button type="button" onclick="verifyTelegramOtpStepTwo()" class="gold-btn py-2.5 rounded-xl text-xs">Нэвтрэх ✓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. ORDER SUCCESS CELEBRATION MODAL -->
+  <div id="orderSuccessModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('orderSuccessModal')">
+    <div class="studio-card rounded-3xl p-6 max-w-md w-full text-center space-y-4 border border-emerald-400/50">
+      <div class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-400 text-emerald-300 flex items-center justify-center mx-auto text-3xl">✅</div>
+      <div class="space-y-1">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">АМЖИЛТТАЙ БҮРТГЭГДЛЭЭ</span>
+        <h3 class="text-xl font-black text-white">Таны захиалга амжилттай боллоо!</h3>
+        <p class="text-xs text-zinc-300">Манай урлангийн менежер таны захиалсан жаазны зураг болон төлбөрийн баримтыг шалгаад удахгүй холбогдох болно.</p>
+      </div>
+      <div id="orderSuccessSummaryBox" class="p-3.5 rounded-2xl bg-zinc-950/90 border border-zinc-800 text-left text-xs space-y-1.5 text-zinc-200"></div>
+      <button type="button" onclick="closeModal('orderSuccessModal')" class="gold-btn w-full py-3 rounded-2xl text-sm">Хаах ✨</button>
+    </div>
+  </div>
+
+  <!-- 3. COMPANY ABOUT US MODAL (WITH PHOTO & VIDEO GALLERY) -->
+  <div id="companyIntroModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('companyIntroModal')">
+    <div class="studio-card rounded-3xl p-6 max-w-2xl w-full space-y-4 border border-amber-400/40 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-amber-300">🏛️ Сүлд Хийц ХХК — Бидний тухай</h3>
+        <button type="button" onclick="closeModal('companyIntroModal')" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 hover:text-white">✕</button>
+      </div>
+
+      <!-- Optional Intro Photo & Video -->
+      <div id="companyMediaContainer" class="hidden space-y-3">
+        <div id="companyIntroImageWrapper" class="hidden rounded-2xl overflow-hidden border border-amber-400/30 bg-zinc-950">
+          <img id="companyIntroImageDisplay" src="" alt="Сүлд Хийц ХХК" class="w-full max-h-72 object-cover" />
+        </div>
+        <div id="companyIntroVideoWrapper" class="hidden rounded-2xl overflow-hidden border border-amber-400/30 bg-zinc-950">
+          <video id="companyIntroVideoPlayer" controls class="w-full max-h-72 rounded-2xl hidden"></video>
+          <iframe id="companyIntroYoutubeIframe" class="w-full aspect-video hidden" frameborder="0" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <p id="companyIntroTextDisplay" class="text-sm text-zinc-200 leading-relaxed">
+        «Сүлд Хийц ХХК» нь Ховд аймагт бүх төрлийн модон болон гоёлын сийлбэртэй жааз, өндөр нарийвчлалтай фото хэвлэл, үндэсний хэв маягтай бэлэг дурсгалын зүйлсийг захиалгаар болон бэлнээр урлан нийлүүлдэг мэргэжлийн урлан юм.
+      </p>
+      <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-1.5 text-xs text-zinc-300">
+        <div>📍 <strong>Хаяг:</strong> <span id="companyAddressDisplay">Ховд аймаг, Жаргалант сум</span></div>
+        <div>📞 <strong>Холбоо барих утас:</strong> <span id="companyPhoneDisplay">9900-0000</span></div>
+        <div>🕒 <strong>Ажлын цаг:</strong> Даваа – Ням 09:00 – 20:00</div>
+      </div>
+      <button type="button" onclick="closeModal('companyIntroModal')" class="gold-btn w-full py-2.5 rounded-xl text-xs">Хаах</button>
+    </div>
+  </div>
+
+  <!-- 4. INSTALL TO PHONE / DESKTOP HELP MODAL -->
+  <div id="installHelpModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('installHelpModal')">
+    <div class="studio-card rounded-3xl p-6 max-w-md w-full space-y-4 border border-sky-400/40">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-sky-300">📲 Утасны дэлгэцэнд апп болгож суулгах</h3>
+        <button type="button" onclick="closeModal('installHelpModal')" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300">✕</button>
+      </div>
+      <div class="space-y-3 text-xs text-zinc-200">
+        <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800">
+          <p class="font-bold text-amber-300 mb-1">🍎 iPhone (Safari):</p>
+          <p>Доод талын <strong>Хуваалцах (Share ⬆️)</strong> товч дээр дараад <strong>«Add to Home Screen»</strong> сонгоно уу.</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800">
+          <p class="font-bold text-emerald-300 mb-1">🤖 Android (Chrome):</p>
+          <p>Баруун дээд талын <strong>⋮ (3 цэг)</strong> цэс дээр дараад <strong>«Add to Home screen / Install app»</strong> сонгоно уу.</p>
+        </div>
+      </div>
+      <button type="button" onclick="closeModal('installHelpModal')" class="gold-btn w-full py-2.5 rounded-xl text-xs">Ойлголоо</button>
+    </div>
+  </div>
+
+  <!-- 5. WALLPAPER / BACKGROUND SELECTOR MODAL -->
+  <div id="wallpaperModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('wallpaperModal')">
+    <div class="studio-card rounded-3xl p-6 max-w-lg w-full space-y-4 border border-amber-400/40">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-amber-300">🎨 Арын фон (Wallpaper) солих</h3>
+        <button type="button" onclick="closeModal('wallpaperModal')" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300">✕</button>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <button type="button" onclick="applyWallpaper('none')" class="p-3 rounded-2xl bg-slate-950 border border-zinc-700 hover:border-amber-400 text-xs font-bold text-center">🌌 Хар хөх (Үндсэн)</button>
+        <button type="button" onclick="applyWallpaper('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1400&q=80')" class="p-3 rounded-2xl bg-zinc-900 border border-zinc-700 hover:border-amber-400 text-xs font-bold text-center">🖼️ Урлангийн хана</button>
+        <button type="button" onclick="applyWallpaper('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80')" class="p-3 rounded-2xl bg-zinc-900 border border-zinc-700 hover:border-amber-400 text-xs font-bold text-center">🏔️ Байгалийн зураг</button>
+      </div>
+      <div class="pt-2 border-t border-zinc-800 flex items-center justify-between gap-2">
+        <span class="text-xs text-zinc-300">Өөрийн зургаар арын фон тавих:</span>
+        <label for="customWallpaperInput" class="gold-btn px-3.5 py-2 rounded-xl text-xs cursor-pointer text-center">📷 Зураг сонгох</label>
+        <input type="file" id="customWallpaperInput" accept="image/*" class="hidden" onchange="handleCustomWallpaperUpload(event)" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. PRODUCT / FRAME ZOOM PREVIEW MODAL -->
+  <div id="zoomPreviewModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('zoomPreviewModal')">
+    <div class="studio-card rounded-3xl p-4 sm:p-5 max-w-lg w-full space-y-3 border border-amber-400/50 text-center">
+      <div class="flex items-center justify-between">
+        <h3 id="zoomModalTitle" class="text-base font-extrabold text-amber-300 truncate">Бүтээгдэхүүн</h3>
+        <button type="button" onclick="closeModal('zoomPreviewModal')" class="w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold">✕</button>
+      </div>
+      <div class="w-full rounded-2xl bg-zinc-950 border border-zinc-800 p-2 flex items-center justify-center overflow-hidden">
+        <img id="zoomModalImage" src="" alt="Томруулсан зураг" class="max-h-[60vh] w-auto object-contain rounded-xl" />
+      </div>
+      <div id="zoomModalSubtitle" class="text-sm font-bold text-zinc-200"></div>
+      <button type="button" onclick="closeModal('zoomPreviewModal')" class="gold-btn w-full py-2.5 rounded-xl text-xs">Хаах</button>
+    </div>
+  </div>
+
+  <!-- 7. QUICK ITEM EDITOR MODAL (FOR FRAME MOULDINGS & SOUVENIRS) -->
+  <div id="quickItemEditorModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('quickItemEditorModal')">
+    <div class="studio-card rounded-3xl p-5 sm:p-6 max-w-md w-full space-y-4 border border-emerald-400/40 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="quickEditorTitle" class="text-base font-extrabold text-emerald-300">Загвар засах</h3>
+        <button type="button" onclick="closeModal('quickItemEditorModal')" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300">✕</button>
+      </div>
+
+      <input type="hidden" id="qeItemType" />
+      <input type="hidden" id="qeItemId" />
+
+      <div class="space-y-3 text-xs">
+        <div id="qeCodeRow">
+          <label class="block text-zinc-300 mb-1">Загварын дугаар (№)</label>
+          <input type="text" id="qeItemCode" placeholder="Жишээ: 1" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white font-bold" />
+        </div>
+
+        <div>
+          <label class="block text-zinc-300 mb-1">Нэр</label>
+          <input type="text" id="qeItemName" placeholder="Загварын нэр..." class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white font-bold" />
+        </div>
+
+        <div id="qeFramePricingFields" class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-zinc-300 mb-1">1 метр хүрээний үнэ (₮)</label>
+            <input type="number" id="qeFramePricePerMeter" value="18000" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-amber-300 font-bold" />
+          </div>
+          <div>
+            <label class="block text-zinc-300 mb-1">Хүрээний өнгө (Hex)</label>
+            <input type="color" id="qeFrameColorHex" value="#92400e" class="w-full h-9 rounded-xl bg-zinc-900 border border-zinc-700 cursor-pointer" />
+          </div>
+        </div>
+
+        <div id="qeFrameTwoPartImages" class="space-y-2.5 p-3 rounded-2xl bg-zinc-900/90 border border-amber-400/30">
+          <p class="font-bold text-amber-300">🖼️ Жаазны 2 хэсгийн зураг (Булан + Шулуун хээ):</p>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2 rounded-xl bg-zinc-950 border border-zinc-800 text-center space-y-1.5">
+              <span class="block text-[11px] text-zinc-300 font-semibold">1. Булангийн зураг</span>
+              <img id="qeCornerImgPreview" src="" alt="Булан" class="hidden w-14 h-14 mx-auto object-cover rounded-lg border border-amber-400/40" />
+              <label for="qeCornerImgInput" class="block w-full py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-amber-300 font-bold cursor-pointer">📷 Сонгох</label>
+              <input type="file" id="qeCornerImgInput" accept="image/*" class="hidden" onchange="handleQuickEditorFile(event, 'corner')" />
+            </div>
+            <div class="p-2 rounded-xl bg-zinc-950 border border-zinc-800 text-center space-y-1.5">
+              <span class="block text-[11px] text-zinc-300 font-semibold">2. Шулуун талын зураг</span>
+              <img id="qeEdgeImgPreview" src="" alt="Шулуун" class="hidden w-14 h-14 mx-auto object-cover rounded-lg border border-amber-400/40" />
+              <label for="qeEdgeImgInput" class="block w-full py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-amber-300 font-bold cursor-pointer">📷 Сонгох</label>
+              <input type="file" id="qeEdgeImgInput" accept="image/*" class="hidden" onchange="handleQuickEditorFile(event, 'edge')" />
+            </div>
+          </div>
+        </div>
+
+        <div id="qeSouvenirFields" class="hidden space-y-2.5">
+          <div id="qeSouvenirPriceStockRow" class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-zinc-300 mb-1">Үнэ (₮)</label>
+              <input type="number" id="qeSouvenirPrice" value="25000" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-amber-300 font-bold" />
+            </div>
+            <div>
+              <label class="block text-zinc-300 mb-1">Үлдэгдэл (ш)</label>
+              <input type="number" id="qeSouvenirStock" value="10" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white font-bold" />
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-between gap-2">
+            <img id="qeSouvenirImgPreview" src="" alt="Бараа" class="hidden w-12 h-12 object-cover rounded-lg border border-amber-400/40" />
+            <label for="qeSouvenirImgInput" id="qeSouvenirImgBtnLabel" class="flex-1 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-amber-300 font-bold cursor-pointer text-center">📷 Барааны зураг сонгох</label>
+            <input type="file" id="qeSouvenirImgInput" accept="image/*" class="hidden" onchange="handleQuickEditorFile(event, 'souvenir')" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-2">
+        <button type="button" id="qeDeleteBtn" onclick="deleteQuickEditorItem()" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-300 font-bold text-xs">Устгах</button>
+        <button type="button" onclick="saveQuickEditorItem()" class="gold-btn flex-1 py-2.5 rounded-xl text-xs">💾 Хадгалах &amp; Шинэчлэх</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. ORDER HISTORY MODAL (COMPACT LIST: ORDER #, NAME, PHONE) -->
+  <div id="orderHistoryModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('orderHistoryModal')">
+    <div class="studio-card rounded-3xl p-5 sm:p-6 max-w-2xl w-full space-y-4 border border-purple-400/40 max-h-[90vh] flex flex-col">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-purple-300">📋 Захиалгын түүх</h3>
+          <p class="text-[11px] text-zinc-400">Захиалга дээр дарж жаазны зураг, бараа болон баримтыг үзнэ үү</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="refreshAllOrdersNow()" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 text-xs font-bold">🔄 Татах</button>
+          <button type="button" onclick="clearAllOrders()" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">Цэвэрлэх</button>
+          <button type="button" onclick="closeModal('orderHistoryModal')" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300">✕</button>
+        </div>
+      </div>
+
+      <input type="text" id="orderHistorySearchInput" oninput="renderOrderHistoryItems()" placeholder="🔍 Захиалгын дугаар, нэр эсвэл утсаар хайх..." class="w-full px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:border-amber-400 focus:outline-none" />
+
+      <div id="orderHistoryListContainer" class="flex-1 overflow-y-auto space-y-2 pr-1 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- 8B. ORDER DETAIL MODAL (OPENS WHEN CLICKING AN ORDER IN HISTORY) -->
+  <div id="orderDetailModal" class="fixed inset-0 z-[60] hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('orderDetailModal')">
+    <div class="studio-card rounded-3xl p-5 sm:p-6 max-w-2xl w-full border border-amber-400/50 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 border-b border-zinc-800 pb-3">
+        <div>
+          <span id="odModalOrderNumber" class="px-2.5 py-0.5 rounded bg-amber-400 text-zinc-950 font-mono font-black text-xs">#SH-000000</span>
+          <h3 id="odModalCustomerTitle" class="text-base sm:text-lg font-black text-white mt-1">Захиалагчийн мэдээлэл</h3>
+        </div>
+        <button type="button" onclick="closeModal('orderDetailModal')" class="w-9 h-9 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold">✕</button>
+      </div>
+      <div id="orderDetailModalBody" class="space-y-4 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- 9. ADMIN SETTINGS MODAL -->
+  <div id="adminSettingsModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4" onclick="if(event.target===this) closeModal('adminSettingsModal')">
+    <div class="studio-card rounded-3xl p-5 sm:p-6 max-w-3xl w-full space-y-5 border border-amber-400/50 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div>
+          <h3 class="text-lg font-black text-amber-300">⚙️ Админ удирдлагын самбар</h3>
+          <p class="text-xs text-zinc-400">Үнэ тариф, лого, фон, паспарту, Telegram болон шууд вэб нийтлэлт</p>
+        </div>
+        <button type="button" onclick="closeModal('adminSettingsModal')" class="w-9 h-9 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold">✕</button>
+      </div>
+
+      <!-- 1. Brand, Logo, Font, Bank & Admin PIN -->
+      <div class="p-4 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-3 text-xs">
+        <h4 class="font-extrabold text-amber-300 uppercase tracking-wider">1. Байгууллага, Лого, Фонт &amp; Банкны данс</h4>
+
+        <div class="flex flex-wrap items-center gap-3 p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+          <div id="adminLogoPreviewBox" class="w-14 h-14 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center overflow-hidden">
+            <img id="adminLogoPreviewImg" src="" alt="Logo" class="hidden w-full h-full object-cover" />
+            <span id="adminLogoPreviewText" class="font-black text-amber-300 text-base">СХ</span>
+          </div>
+          <div class="flex-1 min-w-[180px] space-y-1">
+            <p class="font-bold text-white">Байгууллагын лого зураг</p>
+            <div class="flex flex-wrap gap-2">
+              <label for="adminLogoFileInput" class="px-3 py-1.5 rounded-lg bg-amber-400 text-zinc-950 font-bold cursor-pointer">📷 Лого оруулах</label>
+              <input type="file" id="adminLogoFileInput" accept="image/*" class="hidden" onchange="handleAdminLogoUpload(event)" />
+              <button type="button" onclick="removeAdminLogo()" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-300">Арилгах</button>
+            </div>
+          </div>
+          <div class="w-full sm:w-48">
+            <label class="block text-zinc-400 mb-1">Үсгийн фонт (Font)</label>
+            <select id="adminFontFamilySelect" class="w-full px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-white font-semibold">
+              <option value="'Inter', sans-serif">Inter (Орчин үеийн)</option>
+              <option value="'Montserrat', sans-serif">Montserrat (Тод гарчиг)</option>
+              <option value="'Playfair Display', serif">Playfair Display (Сонгодог)</option>
+              <option value="'Roboto Slab', serif">Roboto Slab (Бат бөх)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-zinc-400 mb-1">Байгууллагын нэр</label>
+            <input type="text" id="adminBrandTitleInput" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-bold" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 mb-1">Дэд тайлбар</label>
+            <input type="text" id="adminBrandSubtitleInput" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 mb-1">Админ нууц код (PIN)</label>
+            <input type="text" id="adminPinCodeInput" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-amber-300 font-mono font-bold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-zinc-400 mb-1">Банкны нэр</label>
+            <input type="text" id="adminBankNameInput" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 mb-1">Дансны дугаар</label>
+            <input type="text" id="adminBankAccountInput" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-amber-300 font-mono font-bold" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 mb-1">Данс эзэмшигч</label>
+            <input type="text" id="adminBankOwnerInput" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Pricing Formula & Inner Mat Settings -->
+      <div class="p-4 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-3 text-xs">
+        <h4 class="font-extrabold text-amber-300 uppercase tracking-wider">2. Үнийн томьёо &amp; Дотор хүрээ (Паспарту)</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label class="block text-zinc-400 mb-1">Хэвлэл (м² ₮)</label>
+            <input type="number" id="adminPrintSqmInput" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-bold" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 mb-1">Шил + Таг (м² ₮)</label>
+            <input type="number" id="adminGlassSqmInput" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-bold" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 mb-1">Паспарту (м² ₮)</label>
+            <input type="number" id="adminMatSqmInput" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-bold" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 mb-1">Ажлын хөлс (₮)</label>
+            <input type="number" id="adminLaborFeeInput" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-bold" />
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-zinc-800 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-zinc-200">Паспарту бэлэн өнгөнүүд:</span>
+            <div class="flex items-center gap-1.5">
+              <input type="color" id="adminNewMatColorPicker" value="#f59e0b" class="w-8 h-7 rounded bg-zinc-950 border border-zinc-700 cursor-pointer" />
+              <button type="button" onclick="addNewMatColorFromAdmin()" class="px-2.5 py-1 rounded-lg bg-amber-400 text-zinc-950 font-bold">+ Өнгө нэмэх</button>
+            </div>
+          </div>
+          <div id="adminMatColorsList" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- 3. Company Intro (With Photo & Video Upload) & Telegram -->
+      <div class="p-4 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-3 text-xs">
+        <div class="flex items-center justify-between">
+          <h4 class="font-extrabold text-amber-300 uppercase tracking-wider">3. Танилцуулга (Зураг &amp; Бичлэг) &amp; Telegram</h4>
+          <button type="button" onclick="testTelegramConnection()" class="px-3 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 font-bold">📨 Telegram шалгах</button>
+        </div>
+        <textarea id="adminCompanyIntroInput" rows="2" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white"></textarea>
+
+        <!-- Intro Photo & Video Controls -->
+        <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-zinc-200">🏛️ Танилцуулга зураг &amp; бичлэг:</span>
+            <div class="flex flex-wrap gap-2">
+              <label for="adminIntroImgInput" class="px-3 py-1.5 rounded-lg bg-amber-400 text-zinc-950 font-bold cursor-pointer">📷 Зураг оруулах</label>
+              <input type="file" id="adminIntroImgInput" accept="image/*" class="hidden" onchange="handleAdminIntroMediaUpload(event, 'image')" />
+
+              <label for="adminIntroVideoInput" class="px-3 py-1.5 rounded-lg bg-purple-500 text-white font-bold cursor-pointer">🎬 Бичлэг оруулах</label>
+              <input type="file" id="adminIntroVideoInput" accept="video/*" class="hidden" onchange="handleAdminIntroMediaUpload(event, 'video')" />
+
+              <button type="button" onclick="clearAdminIntroMedia()" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-300">Арилгах</button>
+            </div>
+          </div>
+          <div id="adminIntroMediaStatus" class="text-[11px] text-zinc-400">Зураг эсвэл богино бичлэг оруулаагүй байна.</div>
+          <div>
+            <label class="block text-zinc-400 mb-1">Эсвэл YouTube / Видео холбоос (URL):</label>
+            <input type="text" id="adminIntroVideoUrlInput" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white font-mono" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-zinc-400 mb-1">Хаяг</label>
+            <input type="text" id="adminCompanyAddressInput" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 mb-1">Утасны дугаар</label>
+            <input type="text" id="adminCompanyPhoneInput" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-zinc-400 mb-1">Telegram Bot Token</label>
+            <input type="text" id="adminTgTokenInput" placeholder="123456:ABC-DEF..." class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-mono" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 mb-1">Telegram Chat ID</label>
+            <input type="text" id="adminTgChatIdInput" placeholder="8224829610" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-mono" />
+          </div>
+        </div>
+
+        <!-- Promotion Announcement & Social Media Links -->
+        <div class="pt-3 border-t border-zinc-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-amber-300">🎉 Урамшуулал зарлах &amp; Барааны хямдралын хувь:</span>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold text-emerald-300">
+              <input type="checkbox" id="adminPromoEnabledCheckbox" checked class="w-4 h-4 accent-amber-400" />
+              <span>Дэлгэцэнд харуулах</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" id="adminPromoTitleInput" placeholder="Урамшууллын гарчиг..." class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-amber-300 font-bold" />
+            <input type="text" id="adminPromoTextInput" placeholder="Урамшууллын дэлгэрэнгүй тайлбар..." class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-2.5 rounded-xl bg-zinc-950 border border-amber-400/30">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Эхлэх он, сар, өдөр</label>
+              <input type="date" id="adminPromoStartDateInput" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-white font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Дуусах он, сар, өдөр</label>
+              <input type="date" id="adminPromoEndDateInput" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-white font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-amber-300 font-bold mb-1">Бараанаас хасах хувь (%)</label>
+              <input type="number" id="adminPromoDiscountPercentInput" min="0" max="90" step="1" placeholder="Жишээ: 15" class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-amber-400/50 text-amber-300 font-black" />
+            </div>
+          </div>
+          <p class="text-[11px] text-zinc-400">💡 Зөвхөн бэлэг дурсгал &amp; бэлэн бүтээгдэхүүний үнээс тохируулсан хугацаанд автоматаар жигд хасагдана (жаазны үнэд нөлөөлөхгүй).</p>
+
+          <p class="font-extrabold text-sky-300 pt-1">🌐 Сошиал хуудсуудын холбоос (Дээд цэсэнд харагдана):</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" id="adminFacebookUrlInput" placeholder="Facebook холбоос (https://facebook.com/...)" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-mono" />
+            <input type="text" id="adminInstagramUrlInput" placeholder="Instagram холбоос (https://instagram.com/...)" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-mono" />
+            <input type="text" id="adminTiktokUrlInput" placeholder="TikTok холбоос (https://tiktok.com/@...)" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-mono" />
+            <input type="text" id="adminYoutubeUrlInput" placeholder="YouTube холбоос (https://youtube.com/...)" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-mono" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Direct Live Website Publishing (GitHub Auto-Sync) -->
+      <div class="p-4 rounded-2xl bg-zinc-900/90 border border-emerald-400/40 space-y-3 text-xs">
+        <div class="flex items-center justify-between">
+          <h4 class="font-extrabold text-emerald-300 uppercase tracking-wider">4. Шууд Вэб Сайт руу Нийтлэх (GitHub Live Sync)</h4>
+          <span id="githubSyncStatusBadge" class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 text-[11px] font-bold">Бэлэн</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div>
+            <label class="block text-zinc-400 mb-1">GitHub Нэр (Owner)</label>
+            <input type="text" id="ghOwnerInput" placeholder="ureleee" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-mono" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 mb-1">Repository Нэр</label>
+            <input type="text" id="ghRepoInput" placeholder="Hovd-beleg-dursgal-jaaz" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-mono" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 mb-1">GitHub Token (ghp_...)</label>
+            <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-amber-300 font-mono" />
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <a href="https://github.com/settings/tokens/new?scopes=repo&description=SuldHiitsAutoPublish" target="_blank" class="text-sky-300 underline font-semibold">🔑 GitHub Token үүсгэх холбоос ↗</a>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="downloadSelfContainedHtml()" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold">⬇️ index.html татах</button>
+            <button type="button" id="publishNowBtn" onclick="publishDirectlyToGitHub(true)" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black">🚀 Одоо Вэб Сайт руу Нийтлэх</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="saveAdminSettingsForm()" class="gold-btn w-full py-3.5 rounded-2xl text-sm">
+        💾 Бүх тохиргоог хадгалах
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="studioToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden px-4 py-2.5 rounded-full bg-zinc-900/95 border border-amber-400/50 text-amber-200 text-xs font-bold shadow-2xl"></div>
+
+  <!-- Embedded Studio Config JSON (Updated automatically on GitHub Live Sync) -->
+  <script id="embeddedStudioConfig" type="application/json">{}</script>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE SELF-CONTAINED APPLICATION LOGIC                             -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DEFAULT DATA (23 FRAME MOULDINGS, SOUVENIRS, RATES)
+    // -----------------------------------------------------------------------
+    const DEFAULT_RATES = {
+      brandTitle: "СҮЛД ХИЙЦ ХХК",
+      brandSubtitle: "Ховд аймаг • Жааз & Бэлэг дурсгалын урлан",
+      brandLogoUrl: "",
+      fontFamily: "'Inter', sans-serif",
+      wallpaperUrl: "none",
+      adminPin: "1234",
+      bankName: "ХААН БАНК",
+      bankAccount: "5000000000",
+      bankOwner: "Сүлд Хийц ХХК",
+      printPerSqm: 25000,
+      glassPerSqm: 18000,
+      matPerSqm: 12000,
+      laborFee: 5000,
+      matColors: ["#ffffff", "#fef3c7", "#fde68a", "#e4e4e7", "#7f1d1d", "#18181b"],
+      matPresetPatterns: [],
+      companyIntro: "«Сүлд Хийц ХХК» нь Ховд аймагт бүх төрлийн модон болон гоёлын сийлбэртэй жааз, өндөр нарийвчлалтай фото хэвлэл, үндэсний хэв маягтай бэлэг дурсгалын зүйлсийг захиалгаар болон бэлнээр урлан нийлүүлдэг мэргэжлийн урлан юм.",
+      companyIntroImg: "",
+      companyIntroVideo: "",
+      companyAddress: "Ховд аймаг, Жаргалант сум",
+      companyPhone: "9900-0000",
+      promoEnabled: true,
+      promoTitle: "Онцгой урамшуулал зарлагдлаа! ✨",
+      promoText: "Бүх бэлэг дурсгал, бэлэн бүтээгдэхүүнд урамшуулалт хямдрал зарлагдлаа!",
+      promoStartDate: "",
+      promoEndDate: "",
+      promoDiscountPercent: 0,
+      facebookUrl: "https://www.facebook.com",
+      instagramUrl: "https://www.instagram.com",
+      tiktokUrl: "https://www.tiktok.com",
+      youtubeUrl: "https://www.youtube.com",
+      tgBotToken: "",
+      tgChatId: "8224829610",
+      ghOwner: "ureleee",
+      ghRepo: "Hovd-beleg-dursgal-jaaz",
+      ghToken: ""
+    };
+
+    const DEFAULT_MAT_STYLES = [
+      { id: "m1", name: "Цэвэр цагаан паспарту", colorHex: "#ffffff", img: "" },
+      { id: "m2", name: "Зөөлөн цөцгий цагаан", colorHex: "#fef3c7", img: "" },
+      { id: "m3", name: "Алтан шаргал паспарту", colorHex: "#fde68a", img: "" },
+      { id: "m4", name: "Сувдан саарал паспарту", colorHex: "#e4e4e7", img: "" },
+      { id: "m5", name: "Хааны улаан хүрэн", colorHex: "#7f1d1d", img: "" },
+      { id: "m6", name: "Хилэн хар паспарту", colorHex: "#18181b", img: "" }
+    ];
+
+    const DEFAULT_FRAMES = [
+      { id: "f1", codeNumber: "1", name: "Алтай хээтэй улаан хүрэн", pricePerMeter: 22000, colorHex: "#7f1d1d", cornerImg: "", edgeImg: "" },
+      { id: "f2", codeNumber: "2", name: "Хааны алтан сийлбэр", pricePerMeter: 26000, colorHex: "#b45309", cornerImg: "", edgeImg: "" },
+      { id: "f3", codeNumber: "3", name: "Хар хүрэн сонгодог мод", pricePerMeter: 18000, colorHex: "#27272a", cornerImg: "", edgeImg: "" },
+      { id: "f4", codeNumber: "4", name: "Цайвар царс модон хүрээ", pricePerMeter: 19000, colorHex: "#a16207", cornerImg: "", edgeImg: "" },
+      { id: "f5", codeNumber: "5", name: "Мөнгөлөг хээтэй гоёлын", pricePerMeter: 24000, colorHex: "#52525b", cornerImg: "", edgeImg: "" },
+      { id: "f6", codeNumber: "6", name: "Цэвэр цагаан минимал", pricePerMeter: 17000, colorHex: "#e4e4e7", cornerImg: "", edgeImg: "" },
+      { id: "f7", codeNumber: "7", name: "Хүрэл алтан хээтэй", pricePerMeter: 25000, colorHex: "#92400e", cornerImg: "", edgeImg: "" },
+      { id: "f8", codeNumber: "8", name: "Гүн хөх үндэсний хээ", pricePerMeter: 23000, colorHex: "#1e3a8a", cornerImg: "", edgeImg: "" },
+      { id: "f9", codeNumber: "9", name: "Хуш модон уламжлалт", pricePerMeter: 21000, colorHex: "#78350f", cornerImg: "", edgeImg: "" },
+      { id: "f10", codeNumber: "10", name: "Хилэн хар алтан эмжээртэй", pricePerMeter: 27000, colorHex: "#18181b", cornerImg: "", edgeImg: "" },
+      { id: "f11", codeNumber: "11", name: "Зөөлөн шаргал сийлбэр", pricePerMeter: 22000, colorHex: "#ca8a04", cornerImg: "", edgeImg: "" },
+      { id: "f12", codeNumber: "12", name: "Улаан зандан хээтэй", pricePerMeter: 28000, colorHex: "#881337", cornerImg: "", edgeImg: "" },
+      { id: "f13", codeNumber: "13", name: "Саарал гантиг хээтэй", pricePerMeter: 20000, colorHex: "#3f3f46", cornerImg: "", edgeImg: "" },
+      { id: "f14", codeNumber: "14", name: "Алтан туузтай цагаан", pricePerMeter: 23000, colorHex: "#d4d4d8", cornerImg: "", edgeImg: "" },
+      { id: "f15", codeNumber: "15", name: "Барокко алтан хүрээ", pricePerMeter: 32000, colorHex: "#d97706", cornerImg: "", edgeImg: "" },
+      { id: "f16", codeNumber: "16", name: "Ногоон хаш хээтэй", pricePerMeter: 24000, colorHex: "#14532d", cornerImg: "", edgeImg: "" },
+      { id: "f17", codeNumber: "17", name: "Хүрэн савхин хээтэй", pricePerMeter: 21000, colorHex: "#451a03", cornerImg: "", edgeImg: "" },
+      { id: "f18", codeNumber: "18", name: "Нарийн хар орчин үеийн", pricePerMeter: 16000, colorHex: "#09090b", cornerImg: "", edgeImg: "" },
+      { id: "f19", codeNumber: "19", name: "Зэс улаан сийлбэртэй", pricePerMeter: 25000, colorHex: "#9a3412", cornerImg: "", edgeImg: "" },
+      { id: "f20", codeNumber: "20", name: "Цөцгий цагаан хээтэй", pricePerMeter: 22000, colorHex: "#fef3c7", cornerImg: "", edgeImg: "" },
+      { id: "f21", codeNumber: "21", name: "Өргөн бор модон жааз", pricePerMeter: 26000, colorHex: "#5c2d16", cornerImg: "", edgeImg: "" },
+      { id: "f22", codeNumber: "22", name: "Мөнгөн эмжээртэй хар", pricePerMeter: 24000, colorHex: "#27272a", cornerImg: "", edgeImg: "" },
+      { id: "f23", codeNumber: "23", name: "Тусгай захиалгын алтан хээ", pricePerMeter: 30000, colorHex: "#b45309", cornerImg: "", edgeImg: "" }
+    ];
+
+    const DEFAULT_SOUVENIRS = [
+      { id: "s1", name: "Модон сийлбэртэй морь", price: 45000, stock: 8, img: "", cartQty: 0 },
+      { id: "s2", name: "Ховдын дурсгалт түлхүүрийн оосор", price: 12000, stock: 25, img: "", cartQty: 0 },
+      { id: "s3", name: "Үндэсний хээтэй ширээний жааз", price: 28000, stock: 12, img: "", cartQty: 0 },
+      { id: "s4", name: "Арьсан урлалын бэлгийн багц", price: 65000, stock: 5, img: "", cartQty: 0 },
+      { id: "s5", name: "Сийлбэртэй модон домбо", price: 85000, stock: 4, img: "", cartQty: 0 }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. APPLICATION STATE & STORAGE KEYS
+    // -----------------------------------------------------------------------
+    const STORAGE_KEYS = {
+      rates: "suld_rates_v4",
+      frames: "suld_frames_v4",
+      mats: "suld_mats_v4",
+      souvenirs: "suld_souvenirs_v4",
+      orders: "suld_orders_v4"
+    };
+
+    let rates = { ...DEFAULT_RATES };
+    let frames = [...DEFAULT_FRAMES];
+    let matStyles = [...DEFAULT_MAT_STYLES];
+    let souvenirs = [...DEFAULT_SOUVENIRS];
+    let orderHistory = [];
+    let selectedFrameId = "f1";
+    let selectedMatStyleId = "m1";
+    let selectedMatColor = "#ffffff";
+    let matCustomPatterns = [];
+    let customerPhotoDataUrl = "";
+    let customerPhotoImgObj = null;
+    let paymentReceiptDataUrl = "";
+    let isEditMode = false;
+    let pendingProtectedAction = null;
+    let generatedTelegramOtp = "";
+    let qeDraftCornerImg = "";
+    let qeDraftEdgeImg = "";
+    let qeDraftSouvenirImg = "";
+    const loadedImageCache = new Map();
+
+    // -----------------------------------------------------------------------
+    // 3. HELPER UTILITIES
+    // -----------------------------------------------------------------------
+    function formatMNT(num) {
+      return Math.round(Number(num) || 0).toLocaleString("en-US") + "₮";
+    }
+
+    function getActiveSouvenirPromoInfo() {
+      const enabled = rates.promoEnabled !== false;
+      const pct = Math.max(0, Math.min(90, Number(rates.promoDiscountPercent || 0)));
+      const startStr = (rates.promoStartDate || "").trim();
+      const endStr = (rates.promoEndDate || "").trim();
+
+      const now = new Date();
+      const todayYmd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+      let withinDates = true;
+      if (startStr && todayYmd < startStr) withinDates = false;
+      if (endStr && todayYmd > endStr) withinDates = false;
+
+      const isDiscountActive = enabled && pct > 0 && withinDates;
+      return {
+        isDiscountActive,
+        discountPercent: isDiscountActive ? pct : 0,
+        configuredPercent: pct,
+        startStr,
+        endStr
+      };
+    }
+
+    function getEffectiveSouvenirUnitPrice(rawPrice) {
+      const base = Math.max(0, Number(rawPrice) || 0);
+      const promo = getActiveSouvenirPromoInfo();
+      if (!promo.isDiscountActive) return base;
+      const discounted = base * (1 - promo.discountPercent / 100);
+      return Math.round(discounted / 100) * 100;
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("hidden");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+    }
+
+    function forceCloseAllModals() {
+      const allModalIds = [
+        "framePickerModal",
+        "matPickerModal",
+        "pinGateModal",
+        "orderSuccessModal",
+        "companyIntroModal",
+        "installHelpModal",
+        "wallpaperModal",
+        "zoomPreviewModal",
+        "quickItemEditorModal",
+        "orderHistoryModal",
+        "orderDetailModal",
+        "adminSettingsModal"
+      ];
+      allModalIds.forEach(id => closeModal(id));
+    }
+
+    function compressImageDataUrl(file, maxDim = 900, quality = 0.82) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => resolve(e.target.result || "");
+          img.src = e.target.result;
+        };
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function loadCachedImage(src) {
+      if (!src) return null;
+      if (loadedImageCache.has(src)) {
+        const item = loadedImageCache.get(src);
+        return item && item.complete ? item : null;
+      }
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => updateLiveFrameVisual();
+      img.src = src;
+      loadedImageCache.set(src, img);
+      return null;
+    }
+
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function base64ToUtf8(b64) {
+      return decodeURIComponent(escape(atob(b64.replace(/\s/g, ""))));
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. LOAD & SAVE STATE (LOCALSTORAGE + EMBEDDED CONFIG + GITHUB SYNC)
+    // -----------------------------------------------------------------------
+    function loadAllStudioState() {
+      // 1. Read embedded config from HTML (published via GitHub Live Sync)
+      let embedded = {};
+      try {
+        const el = document.getElementById("embeddedStudioConfig");
+        if (el && el.textContent.trim().length > 2) {
+          embedded = JSON.parse(el.textContent.trim());
+        }
+      } catch (e) {}
+
+      // 2. Read local browser storage
+      let localRates = null, localFrames = null, localMats = null, localSouvenirs = null, localOrders = null;
+      try { localRates = JSON.parse(localStorage.getItem(STORAGE_KEYS.rates) || "null"); } catch (e) {}
+      try { localFrames = JSON.parse(localStorage.getItem(STORAGE_KEYS.frames) || "null"); } catch (e) {}
+      try { localMats = JSON.parse(localStorage.getItem(STORAGE_KEYS.mats) || "null"); } catch (e) {}
+      try { localSouvenirs = JSON.parse(localStorage.getItem(STORAGE_KEYS.souvenirs) || "null"); } catch (e) {}
+      try { localOrders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders) || "null"); } catch (e) {}
+
+      // Merge rates (keep local ghToken if user entered it on this device)
+      rates = {
+        ...DEFAULT_RATES,
+        ...(embedded.rates || {}),
+        ...(localRates || {})
+      };
+      if (embedded.rates && embedded.rates.tgBotToken && !rates.tgBotToken) {
+        rates.tgBotToken = embedded.rates.tgBotToken;
+      }
+
+      // Merge frames (prefer embedded if newer or local if available, never empty)
+      const chosenFrames = (Array.isArray(embedded.frames) && embedded.frames.length > 0 && (!localFrames || embedded.updatedAt > (localRates?.updatedAt || 0)))
+        ? embedded.frames
+        : (Array.isArray(localFrames) && localFrames.length > 0 ? localFrames : (Array.isArray(embedded.frames) && embedded.frames.length > 0 ? embedded.frames : DEFAULT_FRAMES));
+
+      frames = chosenFrames.map((f, idx) => ({
+        id: f.id || `f_${idx + 1}`,
+        codeNumber: f.codeNumber || String(idx + 1),
+        name: f.name || `Жааз №${idx + 1}`,
+        pricePerMeter: Number(f.pricePerMeter) || 20000,
+        colorHex: f.colorHex || "#92400e",
+        cornerImg: f.cornerImg || "",
+        edgeImg: f.edgeImg || ""
+      }));
+      if (frames.length === 0) frames = [...DEFAULT_FRAMES];
+      if (!frames.some(f => f.id === selectedFrameId)) selectedFrameId = frames[0].id;
+
+      // Merge mat styles
+      const chosenMats = (Array.isArray(embedded.matStyles) && embedded.matStyles.length > 0 && (!localMats || embedded.updatedAt > (localRates?.updatedAt || 0)))
+        ? embedded.matStyles
+        : (Array.isArray(localMats) && localMats.length > 0 ? localMats : (Array.isArray(embedded.matStyles) && embedded.matStyles.length > 0 ? embedded.matStyles : DEFAULT_MAT_STYLES));
+      matStyles = chosenMats.map((m, idx) => ({
+        id: m.id || `m_${idx + 1}`,
+        name: m.name || `Дотор хүрээ №${idx + 1}`,
+        colorHex: m.colorHex || "#ffffff",
+        img: m.img || ""
+      }));
+      if (matStyles.length === 0) matStyles = [...DEFAULT_MAT_STYLES];
+      if (!matStyles.some(m => m.id === selectedMatStyleId)) selectedMatStyleId = matStyles[0].id;
+      selectedMatColor = matStyles[0].colorHex || "#ffffff";
+      if (matStyles[0].img) matCustomPatterns = [matStyles[0].img];
+
+      // Merge souvenirs
+      const chosenSouvenirs = (Array.isArray(embedded.souvenirs) && embedded.souvenirs.length > 0 && (!localSouvenirs || embedded.updatedAt > (localRates?.updatedAt || 0)))
+        ? embedded.souvenirs
+        : (Array.isArray(localSouvenirs) && localSouvenirs.length > 0 ? localSouvenirs : (Array.isArray(embedded.souvenirs) && embedded.souvenirs.length > 0 ? embedded.souvenirs : DEFAULT_SOUVENIRS));
+
+      souvenirs = chosenSouvenirs.map((s, idx) => ({
+        id: s.id || `s_${idx + 1}`,
+        name: s.name || "Бэлэг дурсгал",
+        price: Number(s.price) || 15000,
+        stock: Number(s.stock ?? 10),
+        img: s.img || "",
+        cartQty: 0
+      }));
+
+      if (Array.isArray(localOrders)) {
+        orderHistory = localOrders;
+      }
+      updateOrderCountBadge();
+    }
+
+    function persistAllStudioState(triggerAutoPublish = false) {
+      rates.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEYS.rates, JSON.stringify(rates));
+        localStorage.setItem(STORAGE_KEYS.frames, JSON.stringify(frames));
+        localStorage.setItem(STORAGE_KEYS.mats, JSON.stringify(matStyles));
+        localStorage.setItem(STORAGE_KEYS.souvenirs, JSON.stringify(souvenirs.map(s => ({ ...s, cartQty: 0 }))));
+        localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orderHistory));
+      } catch (e) {}
+
+      if (triggerAutoPublish && rates.ghToken) {
+        publishDirectlyToGitHub(false);
+      }
+    }
+
+    // Fast background sync from GitHub (prioritizes lightweight studio-config.json for instant mobile updates)
+    async function fetchLatestLiveConfigFromGitHub() {
+      const owner = rates.ghOwner || "ureleee";
+      const repo = rates.ghRepo || "Hovd-beleg-dursgal-jaaz";
+      if (!owner || !repo) return;
+
+      const applyRemoteConfigObject = (remoteCfg) => {
+        if (!remoteCfg || !remoteCfg.updatedAt) return false;
+        const localUpdated = Number(rates.updatedAt || 0);
+        if (remoteCfg.updatedAt <= localUpdated) return false;
+
+        const savedGhToken = rates.ghToken || "";
+        rates = { ...rates, ...(remoteCfg.rates || {}), updatedAt: remoteCfg.updatedAt };
+        if (savedGhToken) rates.ghToken = savedGhToken;
+        if (Array.isArray(remoteCfg.frames) && remoteCfg.frames.length > 0) {
+          frames = remoteCfg.frames;
+          if (!frames.some(f => f.id === selectedFrameId)) selectedFrameId = frames[0].id;
+        }
+        if (Array.isArray(remoteCfg.matStyles) && remoteCfg.matStyles.length > 0) {
+          matStyles = remoteCfg.matStyles;
+          if (!matStyles.some(m => m.id === selectedMatStyleId)) selectedMatStyleId = matStyles[0].id;
+        }
+        if (Array.isArray(remoteCfg.souvenirs) && remoteCfg.souvenirs.length > 0) {
+          souvenirs = remoteCfg.souvenirs.map(s => ({ ...s, cartQty: 0 }));
+        }
+        try {
+          localStorage.setItem(STORAGE_KEYS.rates, JSON.stringify(rates));
+          localStorage.setItem(STORAGE_KEYS.frames, JSON.stringify(frames));
+          localStorage.setItem(STORAGE_KEYS.mats, JSON.stringify(matStyles));
+          localStorage.setItem(STORAGE_KEYS.souvenirs, JSON.stringify(souvenirs));
+        } catch (e) {}
+        applyBrandAndThemeUI();
+        renderSouvenirsRow();
+        renderFramePaletteList();
+        renderMatStylesList();
+        recalculateAndRenderAll();
+        return true;
+      };
+
+      try {
+        // 1. Try lightweight studio-config.json first (loads in <0.5s on mobile)
+        const fastConfigUrl = `https://raw.githubusercontent.com/${owner}/${repo}/main/studio-config.json?nocache=${Date.now()}`;
+        const fastRes = await fetch(fastConfigUrl, { cache: "no-store" });
+        if (fastRes.ok) {
+          const fastJson = await fastRes.json();
+          if (applyRemoteConfigObject(fastJson)) return;
+        }
+      } catch (e) {}
+
+      try {
+        // 2. Fallback to GitHub API index.html
+        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/index.html?t=${Date.now()}`;
+        const res = await fetch(apiUrl, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data.content) return;
+        const htmlText = base64ToUtf8(data.content);
+        const match = htmlText.match(/<script id="embeddedStudioConfig" type="application\/json">([\s\S]*?)<\/script>/);
+        if (!match || !match[1]) return;
+        const remoteCfg = JSON.parse(match[1].trim());
+        applyRemoteConfigObject(remoteCfg);
+      } catch (e) {}
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. BRANDING, WALLPAPER & THEME UI
+    // -----------------------------------------------------------------------
+    function applyBrandAndThemeUI() {
+      document.documentElement.style.setProperty("--app-font", rates.fontFamily || "'Inter', sans-serif");
+      document.body.style.fontFamily = rates.fontFamily || "'Inter', sans-serif";
+
+      const titleEl = document.getElementById("headerBrandTitle");
+      const subEl = document.getElementById("headerBrandSubtitle");
+      if (titleEl) titleEl.textContent = rates.brandTitle || "СҮЛД ХИЙЦ ХХК";
+      if (subEl) subEl.firstElementChild.textContent = rates.brandSubtitle || "Ховд аймаг • Жааз & Бэлэг дурсгалын урлан";
+
+      const logoImg = document.getElementById("brandLogoImg");
+      const logoFallback = document.getElementById("brandLogoFallback");
+      if (rates.brandLogoUrl && logoImg && logoFallback) {
+        logoImg.src = rates.brandLogoUrl;
+        logoImg.classList.remove("hidden");
+        logoFallback.classList.add("hidden");
+      } else if (logoImg && logoFallback) {
+        logoImg.classList.add("hidden");
+        logoFallback.classList.remove("hidden");
+      }
+
+      if (rates.wallpaperUrl && rates.wallpaperUrl !== "none") {
+        document.body.style.backgroundImage = `url('${rates.wallpaperUrl}')`;
+        document.body.classList.add("has-wallpaper");
+      } else {
+        document.body.style.backgroundImage = "none";
+        document.body.classList.remove("has-wallpaper");
+      }
+
+      const bName = document.getElementById("displayBankName");
+      const bAcc = document.getElementById("displayBankAccount");
+      const bOwn = document.getElementById("displayBankOwner");
+      if (bName) bName.textContent = rates.bankName || "ХААН БАНК";
+      if (bAcc) bAcc.textContent = rates.bankAccount || "5000000000";
+      if (bOwn) bOwn.textContent = rates.bankOwner || "Сүлд Хийц ХХК";
+
+      const introEl = document.getElementById("companyIntroTextDisplay");
+      const addrEl = document.getElementById("companyAddressDisplay");
+      const phoneEl = document.getElementById("companyPhoneDisplay");
+      if (introEl) introEl.textContent = rates.companyIntro || DEFAULT_RATES.companyIntro;
+      if (addrEl) addrEl.textContent = rates.companyAddress || DEFAULT_RATES.companyAddress;
+      if (phoneEl) phoneEl.textContent = rates.companyPhone || DEFAULT_RATES.companyPhone;
+
+      // Update Company Intro Photo & Video
+      const mediaContainer = document.getElementById("companyMediaContainer");
+      const introImgWrap = document.getElementById("companyIntroImageWrapper");
+      const introImgEl = document.getElementById("companyIntroImageDisplay");
+      const introVidWrap = document.getElementById("companyIntroVideoWrapper");
+      const introVidPlayer = document.getElementById("companyIntroVideoPlayer");
+      const introYtIframe = document.getElementById("companyIntroYoutubeIframe");
+
+      const hasIntroImg = Boolean(rates.companyIntroImg);
+      const hasIntroVid = Boolean(rates.companyIntroVideo);
+      if (mediaContainer) mediaContainer.classList.toggle("hidden", !hasIntroImg && !hasIntroVid);
+      if (introImgWrap && introImgEl) {
+        if (hasIntroImg) {
+          introImgEl.src = rates.companyIntroImg;
+          introImgWrap.classList.remove("hidden");
+        } else {
+          introImgWrap.classList.add("hidden");
+        }
+      }
+      if (introVidWrap && introVidPlayer && introYtIframe) {
+        if (hasIntroVid) {
+          introVidWrap.classList.remove("hidden");
+          const vUrl = rates.companyIntroVideo;
+          const ytMatch = vUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+          if (ytMatch) {
+            introVidPlayer.classList.add("hidden");
+            introYtIframe.src = `https://www.youtube.com/embed/${ytMatch[1]}`;
+            introYtIframe.classList.remove("hidden");
+          } else {
+            introYtIframe.classList.add("hidden");
+            introVidPlayer.src = vUrl;
+            introVidPlayer.classList.remove("hidden");
+          }
+        } else {
+          introVidWrap.classList.add("hidden");
+          introVidPlayer.classList.add("hidden");
+          introYtIframe.classList.add("hidden");
+        }
+      }
+
+      // Update Top Social Links
+      const socialMap = [
+        ["socialFacebookBtn", rates.facebookUrl],
+        ["socialInstagramBtn", rates.instagramUrl],
+        ["socialTiktokBtn", rates.tiktokUrl],
+        ["socialYoutubeBtn", rates.youtubeUrl]
+      ];
+      socialMap.forEach(([btnId, url]) => {
+        const el = document.getElementById(btnId);
+        if (!el) return;
+        const clean = (url || "").trim();
+        if (clean) {
+          el.href = clean.startsWith("http") ? clean : "https://" + clean;
+          el.classList.remove("hidden");
+        } else {
+          el.classList.add("hidden");
+        }
+      });
+
+      // Update Promo Banner
+      const promoBanner = document.getElementById("promoAnnouncementBanner");
+      const promoTitleEl = document.getElementById("promoBannerTitleDisplay");
+      const promoTextEl = document.getElementById("promoBannerTextDisplay");
+      const promoBadgeEl = document.getElementById("promoBadgePercentDisplay");
+      const promoDateEl = document.getElementById("promoDateRangeBadge");
+      const promoInfo = getActiveSouvenirPromoInfo();
+
+      if (promoBanner) promoBanner.classList.toggle("hidden", rates.promoEnabled === false);
+      if (promoTitleEl) promoTitleEl.textContent = rates.promoTitle || DEFAULT_RATES.promoTitle;
+      if (promoTextEl) promoTextEl.textContent = rates.promoText || DEFAULT_RATES.promoText;
+      if (promoBadgeEl) {
+        promoBadgeEl.textContent = promoInfo.isDiscountActive
+          ? `-${promoInfo.discountPercent}% ХЯМДРАЛ`
+          : (promoInfo.configuredPercent > 0 ? `${promoInfo.configuredPercent}% УРАМШУУЛАЛ` : "УРАМШУУЛАЛ");
+      }
+      if (promoDateEl) {
+        if (promoInfo.startStr || promoInfo.endStr) {
+          promoDateEl.textContent = `📅 ${promoInfo.startStr || "..."} → ${promoInfo.endStr || "..."}`;
+          promoDateEl.classList.remove("hidden");
+        } else {
+          promoDateEl.classList.add("hidden");
+        }
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("studioToast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3200);
+    }
+
+    function applyWallpaper(url) {
+      rates.wallpaperUrl = url || "none";
+      applyBrandAndThemeUI();
+      persistAllStudioState(true);
+      closeModal("wallpaperModal");
+      showToast("🎨 Арын фон шинэчлэгдлээ!");
+    }
+
+    async function handleCustomWallpaperUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const dataUrl = await compressImageDataUrl(file, 1400, 0.82);
+      if (dataUrl) applyWallpaper(dataUrl);
+    }
+
+    function openZoomPreviewModal(imgSrc, title, subtitle) {
+      const imgEl = document.getElementById("zoomModalImage");
+      const titleEl = document.getElementById("zoomModalTitle");
+      const subEl = document.getElementById("zoomModalSubtitle");
+      if (imgEl) imgEl.src = imgSrc || "";
+      if (titleEl) titleEl.textContent = title || "Бүтээгдэхүүн";
+      if (subEl) subEl.textContent = subtitle || "";
+      openModal("zoomPreviewModal");
+    }
+
+    function changeSouvenirCart(id, delta) {
+      const item = souvenirs.find(s => s.id === id);
+      if (!item) return;
+      const maxStock = Math.max(0, Number(item.stock ?? 99));
+      const next = Math.max(0, Math.min(maxStock, Number(item.cartQty || 0) + delta));
+      item.cartQty = next;
+      renderSouvenirsRow();
+      recalculateAndRenderAll();
+    }
+
+    function initSouvenirsSmoothDragScroll() {
+      const attachDragScroll = (row) => {
+        if (!row) return;
+        let isDown = false, startX = 0, scrollLeft = 0;
+        row.addEventListener("mousedown", (e) => {
+          isDown = true;
+          row.classList.add("drag-scroll-active");
+          startX = e.pageX - row.offsetLeft;
+          scrollLeft = row.scrollLeft;
+        });
+        row.addEventListener("mouseleave", () => { isDown = false; row.classList.remove("drag-scroll-active"); });
+        row.addEventListener("mouseup", () => { isDown = false; row.classList.remove("drag-scroll-active"); });
+        row.addEventListener("mousemove", (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - row.offsetLeft;
+          row.scrollLeft = scrollLeft - (x - startX) * 1.4;
+        });
+      };
+      attachDragScroll(document.getElementById("souvenirsScrollRow"));
+      attachDragScroll(document.getElementById("framesHorizontalCarousel"));
+    }
+
+    function renderFramePaletteList() {
+      const grid = document.getElementById("frameMouldingGrid");
+      const carousel = document.getElementById("framesHorizontalCarousel");
+
+      const buildCardHtml = (f, extraClass = "") => {
+        const isSelected = f.id === selectedFrameId;
+        const previewImg = f.cornerImg || f.edgeImg;
+        return `
+          <div onclick="selectFrameMoulding('${f.id}')" class="hover-pop-card relative p-2 rounded-2xl border ${isSelected ? "border-amber-400 bg-amber-400/20 shadow-lg shadow-amber-500/20" : "border-zinc-800 bg-zinc-900/90"} cursor-pointer flex items-center gap-2 ${extraClass}">
+            <button type="button" onclick="event.stopPropagation(); openQuickItemEditor('frame', '${f.id}')" class="quick-edit-badge absolute -top-1.5 -right-1.5 z-10 w-6 h-6 rounded-full bg-emerald-400 text-zinc-950 font-black text-xs items-center justify-center shadow">+</button>
+            <div class="w-11 h-11 rounded-xl shrink-0 border border-white/15 overflow-hidden flex items-center justify-center" style="background:${f.colorHex || "#92400e"}">
+              ${previewImg ? `<img src="${previewImg}" alt="${f.name}" class="w-full h-full object-cover" />` : `<span class="text-white font-black text-xs">№${f.codeNumber}</span>`}
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-extrabold text-white truncate">№${f.codeNumber} ${f.name}</p>
+              <p class="text-[10px] font-bold text-amber-300">${formatMNT(f.pricePerMeter)}/м</p>
+            </div>
+          </div>
+        `;
+      };
+
+      if (grid) {
+        grid.innerHTML = frames.map(f => buildCardHtml(f, "")).join("");
+      }
+      if (carousel) {
+        carousel.innerHTML = frames.map(f => buildCardHtml(f, "shrink-0 w-44 sm:w-48")).join("");
+      }
+    }
+
+    async function handleCustomerPhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const dataUrl = await compressImageDataUrl(file, 1000, 0.85);
+      if (!dataUrl) return;
+      customerPhotoDataUrl = dataUrl;
+      const img = new Image();
+      img.onload = () => {
+        customerPhotoImgObj = img;
+        // Automatically adapt frame width & height to match the uploaded photo's orientation/ratio
+        const wInp = document.getElementById("frameWidthCmInput");
+        const hInp = document.getElementById("frameHeightCmInput");
+        if (wInp && hInp && img.width > 0 && img.height > 0) {
+          const ratio = img.width / img.height;
+          if (Math.abs(ratio - 1) < 0.08) {
+            wInp.value = 30;
+            hInp.value = 30;
+          } else if (ratio > 1) {
+            const newW = Math.max(20, Math.min(200, Math.round(30 * ratio)));
+            wInp.value = newW;
+            hInp.value = 30;
+          } else {
+            const newH = Math.max(20, Math.min(200, Math.round(30 / ratio)));
+            wInp.value = 30;
+            hInp.value = newH;
+          }
+        }
+        recalculateAndRenderAll();
+        showToast("📷 Зургийн форматад тааруулан жааз тохируулагдлаа!");
+      };
+      img.src = dataUrl;
+    }
+
+    function clearCustomerPhoto() {
+      customerPhotoDataUrl = "";
+      customerPhotoImgObj = null;
+      const inp = document.getElementById("customerPhotoInput");
+      if (inp) inp.value = "";
+      updateLiveFrameVisual();
+    }
+
+    // -----------------------------------------------------------------------
+    // 5B. FRAME MOULDING, MAT BOARD (PASSEPARTOUT) & LIVE CANVAS RENDERER
+    // -----------------------------------------------------------------------
+    function selectFrameMoulding(id) {
+      selectedFrameId = id;
+      renderFramePaletteList();
+      recalculateAndRenderAll();
+    }
+
+    function selectMatStyle(id) {
+      selectedMatStyleId = id;
+      const mat = matStyles.find(m => m.id === id);
+      if (mat) {
+        selectedMatColor = mat.colorHex || "#ffffff";
+        matCustomPatterns = mat.img ? [mat.img] : [];
+        renderMatPatternThumbnails();
+      }
+      renderMatStylesList();
+      renderMatColorSwatches();
+      recalculateAndRenderAll();
+    }
+
+    function selectMatColor(hex) {
+      selectedMatColor = hex;
+      matCustomPatterns = [];
+      renderMatPatternThumbnails();
+      renderMatColorSwatches();
+      recalculateAndRenderAll();
+    }
+
+    function renderMatStylesList() {
+      const grid = document.getElementById("matStyleGrid");
+      if (!grid) return;
+      grid.innerHTML = matStyles.map(m => {
+        const isSelected = m.id === selectedMatStyleId;
+        return `
+          <div onclick="selectMatStyle('${m.id}')" class="hover-pop-card relative p-2 rounded-2xl border ${isSelected ? "border-amber-400 bg-amber-400/20" : "border-zinc-800 bg-zinc-900/90"} cursor-pointer flex items-center gap-2">
+            <button type="button" onclick="event.stopPropagation(); openQuickItemEditor('mat', '${m.id}')" class="quick-edit-badge absolute -top-1.5 -right-1.5 z-10 w-6 h-6 rounded-full bg-emerald-400 text-zinc-950 font-black text-xs items-center justify-center shadow">+</button>
+            <div class="w-9 h-9 rounded-xl shrink-0 border border-white/20 overflow-hidden" style="background:${m.colorHex || "#ffffff"}">
+              ${m.img ? `<img src="${m.img}" alt="${m.name}" class="w-full h-full object-cover" />` : ""}
+            </div>
+            <p class="text-[11px] font-bold text-white line-clamp-2 leading-tight">${m.name}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMatColorSwatches() {
+      const wrap = document.getElementById("matColorSwatches");
+      if (!wrap) return;
+      const colors = Array.isArray(rates.matColors) && rates.matColors.length > 0 ? rates.matColors : DEFAULT_RATES.matColors;
+      wrap.innerHTML = colors.map(hex => {
+        const active = selectedMatColor.toLowerCase() === hex.toLowerCase() && matCustomPatterns.length === 0;
+        return `
+          <button type="button" onclick="selectMatColor('${hex}')" class="w-8 h-8 rounded-full border-2 ${active ? "border-amber-400 scale-110 ring-2 ring-amber-400/40" : "border-zinc-600"} transition" style="background:${hex}" title="${hex}"></button>
+        `;
+      }).join("");
+    }
+
+    async function handleMatPatternUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      for (const file of files) {
+        const dataUrl = await compressImageDataUrl(file, 450, 0.82);
+        if (dataUrl) matCustomPatterns.push(dataUrl);
+      }
+      renderMatPatternThumbnails();
+      updateLiveFrameVisual();
+      showToast("🎨 Дотор хүрээний зураг орлоо!");
+    }
+
+    function removeMatPatternAt(idx) {
+      matCustomPatterns.splice(idx, 1);
+      renderMatPatternThumbnails();
+      updateLiveFrameVisual();
+    }
+
+    function renderMatPatternThumbnails() {
+      const wrap = document.getElementById("matPatternThumbnails");
+      const scaleRow = document.getElementById("matPatternScaleRow");
+      if (!wrap) return;
+      if (scaleRow) scaleRow.classList.toggle("hidden", matCustomPatterns.length === 0);
+      wrap.innerHTML = matCustomPatterns.map((src, idx) => `
+        <div class="relative w-11 h-11 rounded-lg overflow-hidden border border-amber-400/50">
+          <img src="${src}" alt="Хээ" class="w-full h-full object-cover" />
+          <button type="button" onclick="removeMatPatternAt(${idx})" class="absolute top-0 right-0 w-4 h-4 bg-black/80 text-rose-400 text-[10px] font-black flex items-center justify-center">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function setPresetDimensions(w, h) {
+      const wInp = document.getElementById("frameWidthCmInput");
+      const hInp = document.getElementById("frameHeightCmInput");
+      if (wInp) wInp.value = w;
+      if (hInp) hInp.value = h;
+      recalculateAndRenderAll();
+    }
+
+    function updateLiveFrameVisual() {
+      const canvas = document.getElementById("liveFrameCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      const frame = frames.find(f => f.id === selectedFrameId) || frames[0] || DEFAULT_FRAMES[0];
+      const wCm = Math.max(10, Number(document.getElementById("frameWidthCmInput")?.value || 30));
+      const hCm = Math.max(10, Number(document.getElementById("frameHeightCmInput")?.value || 40));
+      const matEnabled = Boolean(document.getElementById("matEnabledCheckbox")?.checked);
+      const matCm = matEnabled ? Number(document.getElementById("matWidthSlider")?.value || 3) : 0;
+      const patternSizePx = Number(document.getElementById("matPatternSizeSlider")?.value || 36);
+      const sizeLbl = document.getElementById("matPatternSizeLabel");
+      if (sizeLbl) sizeLbl.textContent = `${patternSizePx} px`;
+
+      const maxCanvasDim = 580;
+      const aspect = wCm / hCm;
+      let cw = maxCanvasDim;
+      let ch = maxCanvasDim;
+      if (aspect >= 1) {
+        cw = maxCanvasDim;
+        ch = Math.max(240, Math.round(maxCanvasDim / aspect));
+      } else {
+        ch = maxCanvasDim;
+        cw = Math.max(240, Math.round(maxCanvasDim * aspect));
+      }
+
+      canvas.width = cw;
+      canvas.height = ch;
+      ctx.clearRect(0, 0, cw, ch);
+
+      const pxPerCm = Math.min(cw / wCm, ch / hCm);
+      const mouldingPx = Math.max(22, Math.min(54, Math.round(3.2 * pxPerCm)));
+      const matPx = matEnabled ? Math.max(10, Math.round(matCm * pxPerCm)) : 0;
+
+      // 1. Outer Frame Moulding Base
+      ctx.save();
+      ctx.fillStyle = frame.colorHex || "#92400e";
+      ctx.fillRect(0, 0, cw, ch);
+
+      const edgeImgObj = loadCachedImage(frame.edgeImg);
+      const cornerImgObj = loadCachedImage(frame.cornerImg);
+
+      // Repeat edge pattern without stretching
+      if (edgeImgObj) {
+        const natW = edgeImgObj.naturalWidth || mouldingPx;
+        const natH = edgeImgObj.naturalHeight || mouldingPx;
+        const tileLen = Math.max(18, Math.round((natW / natH) * mouldingPx));
+
+        // Top & Bottom strips
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, cw, mouldingPx);
+        ctx.rect(0, ch - mouldingPx, cw, mouldingPx);
+        ctx.clip();
+        for (let x = 0; x < cw; x += tileLen) {
+          ctx.drawImage(edgeImgObj, x, 0, tileLen, mouldingPx);
+          ctx.save();
+          ctx.translate(x + tileLen / 2, ch - mouldingPx / 2);
+          ctx.scale(1, -1);
+          ctx.drawImage(edgeImgObj, -tileLen / 2, -mouldingPx / 2, tileLen, mouldingPx);
+          ctx.restore();
+        }
+        ctx.restore();
+
+        // Left & Right strips
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, mouldingPx, mouldingPx, Math.max(1, ch - mouldingPx * 2));
+        ctx.rect(cw - mouldingPx, mouldingPx, mouldingPx, Math.max(1, ch - mouldingPx * 2));
+        ctx.clip();
+        for (let y = 0; y < ch; y += tileLen) {
+          ctx.save();
+          ctx.translate(mouldingPx / 2, y + tileLen / 2);
+          ctx.rotate(-Math.PI / 2);
+          ctx.drawImage(edgeImgObj, -tileLen / 2, -mouldingPx / 2, tileLen, mouldingPx);
+          ctx.restore();
+
+          ctx.save();
+          ctx.translate(cw - mouldingPx / 2, y + tileLen / 2);
+          ctx.rotate(Math.PI / 2);
+          ctx.drawImage(edgeImgObj, -tileLen / 2, -mouldingPx / 2, tileLen, mouldingPx);
+          ctx.restore();
+        }
+        ctx.restore();
+      } else {
+        // Bevel shading for solid color mouldings
+        ctx.strokeStyle = "rgba(255,255,255,0.22)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(2, 2, cw - 4, ch - 4);
+        ctx.strokeStyle = "rgba(0,0,0,0.45)";
+        ctx.strokeRect(mouldingPx - 2, mouldingPx - 2, cw - (mouldingPx - 2) * 2, ch - (mouldingPx - 2) * 2);
+      }
+
+      // Draw 4 Corners if provided
+      if (cornerImgObj) {
+        ctx.drawImage(cornerImgObj, 0, 0, mouldingPx, mouldingPx);
+        ctx.save(); ctx.translate(cw, 0); ctx.scale(-1, 1); ctx.drawImage(cornerImgObj, 0, 0, mouldingPx, mouldingPx); ctx.restore();
+        ctx.save(); ctx.translate(0, ch); ctx.scale(1, -1); ctx.drawImage(cornerImgObj, 0, 0, mouldingPx, mouldingPx); ctx.restore();
+        ctx.save(); ctx.translate(cw, ch); ctx.scale(-1, -1); ctx.drawImage(cornerImgObj, 0, 0, mouldingPx, mouldingPx); ctx.restore();
+      }
+      ctx.restore();
+
+      // 2. Inner Mat Board (Passepartout) strictly clipped inside outer frame
+      const innerX = mouldingPx;
+      const innerY = mouldingPx;
+      const innerW = Math.max(40, cw - mouldingPx * 2);
+      const innerH = Math.max(40, ch - mouldingPx * 2);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(innerX, innerY, innerW, innerH);
+      ctx.clip();
+
+      ctx.fillStyle = selectedMatColor || "#ffffff";
+      ctx.fillRect(innerX, innerY, innerW, innerH);
+
+      if (matEnabled && matCustomPatterns.length > 0) {
+        const patternImgs = matCustomPatterns.map(src => loadCachedImage(src)).filter(Boolean);
+        if (patternImgs.length > 0) {
+          let idx = 0;
+          for (let py = innerY; py < innerY + innerH; py += patternSizePx) {
+            for (let px = innerX; px < innerX + innerW; px += patternSizePx) {
+              const pImg = patternImgs[idx % patternImgs.length];
+              ctx.drawImage(pImg, px, py, patternSizePx, patternSizePx);
+              idx++;
+            }
+          }
+        }
+      }
+      ctx.restore();
+
+      // 3. Artwork / Photo Opening
+      const artX = innerX + matPx;
+      const artY = innerY + matPx;
+      const artW = Math.max(30, innerW - matPx * 2);
+      const artH = Math.max(30, innerH - matPx * 2);
+
+      if (matEnabled) {
+        ctx.strokeStyle = "rgba(0,0,0,0.32)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(artX - 1, artY - 1, artW + 2, artH + 2);
+      }
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(artX, artY, artW, artH);
+      ctx.clip();
+
+      if (customerPhotoImgObj && customerPhotoImgObj.complete) {
+        ctx.fillStyle = "#090d16";
+        ctx.fillRect(artX, artY, artW, artH);
+        const scale = Math.min(artW / customerPhotoImgObj.width, artH / customerPhotoImgObj.height);
+        const drawW = customerPhotoImgObj.width * scale;
+        const drawH = customerPhotoImgObj.height * scale;
+        const drawX = artX + (artW - drawW) / 2;
+        const drawY = artY + (artH - drawH) / 2;
+        ctx.drawImage(customerPhotoImgObj, drawX, drawY, drawW, drawH);
+      } else {
+        const grad = ctx.createLinearGradient(artX, artY, artX + artW, artY + artH);
+        grad.addColorStop(0, "#1e293b");
+        grad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = grad;
+        ctx.fillRect(artX, artY, artW, artH);
+
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "bold 15px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("📷 Зургаа оруулж туршина уу", artX + artW / 2, artY + artH / 2 - 6);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "12px Inter, sans-serif";
+        ctx.fillText(`${wCm} × ${hCm} см`, artX + artW / 2, artY + artH / 2 + 16);
+      }
+      ctx.restore();
+    }
+
+    function clearCustomerPhoto() {
+      customerPhotoDataUrl = "";
+      customerPhotoImgObj = null;
+      const inp = document.getElementById("customerPhotoInput");
+      if (inp) inp.value = "";
+      updateLiveFrameVisual();
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. SOUVENIRS SHOWCASE + CLICK TO ZOOM PREVIEW
+    // -----------------------------------------------------------------------
+    function renderSouvenirsRow() {
+      const row = document.getElementById("souvenirsScrollRow");
+      if (!row) return;
+      const promoInfo = getActiveSouvenirPromoInfo();
+
+      row.innerHTML = souvenirs.map(s => {
+        const qty = Number(s.cartQty || 0);
+        const origPrice = Number(s.price || 0);
+        const finalPrice = getEffectiveSouvenirUnitPrice(origPrice);
+        const hasDiscount = promoInfo.isDiscountActive && finalPrice < origPrice;
+        const zoomImgSrc = s.img || "https://placehold.co/600x450/1e293b/fbbf24?text=" + encodeURIComponent(s.name);
+        const priceLabelForZoom = hasDiscount
+          ? `${formatMNT(finalPrice)} (Үндсэн үнэ: ${formatMNT(origPrice)}, -${promoInfo.discountPercent}%) • Үлдэгдэл: ${s.stock} ш`
+          : `${formatMNT(origPrice)} • Үлдэгдэл: ${s.stock} ш`;
+
+        return `
+          <div class="hover-pop-card relative shrink-0 w-44 sm:w-48 rounded-2xl bg-zinc-900/90 border ${qty > 0 ? "border-amber-400" : "border-zinc-800"} p-2.5 flex flex-col justify-between gap-2">
+            ${hasDiscount ? `<span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded-md bg-rose-500 text-white font-black text-[10px] shadow">-${promoInfo.discountPercent}%</span>` : ""}
+            <button type="button" onclick="openQuickItemEditor('souvenir', '${s.id}')" class="quick-edit-badge absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-emerald-400 text-zinc-950 font-black text-sm items-center justify-center shadow-lg">+</button>
+
+            <div onclick="openZoomPreviewModal('${zoomImgSrc.replace(/'/g, "\\'")}', '${s.name.replace(/'/g, "\\'")}', '${priceLabelForZoom.replace(/'/g, "\\'")}')" class="cursor-zoom-in group">
+              <div class="w-full h-28 rounded-xl bg-zinc-950 border border-zinc-800 overflow-hidden flex items-center justify-center relative">
+                ${s.img
+                  ? `<img src="${s.img}" alt="${s.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-200" />`
+                  : `<span class="text-3xl">🎁</span>`
+                }
+                <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/70 text-[10px] text-amber-300 opacity-85">🔍 Томруулах</span>
+              </div>
+              <h3 class="text-xs font-extrabold text-white mt-2 line-clamp-1">${s.name}</h3>
+              <div class="flex items-center justify-between text-[11px] mt-0.5 gap-1">
+                <div class="flex flex-col leading-tight">
+                  ${hasDiscount ? `<span class="text-[10px] text-zinc-400 line-through">${formatMNT(origPrice)}</span>` : ""}
+                  <span class="font-black text-amber-300">${formatMNT(finalPrice)}</span>
+                </div>
+                <span class="text-zinc-400 shrink-0">Үлд: ${s.stock}ш</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-zinc-950 rounded-xl p-1 border border-zinc-800">
+              <button type="button" onclick="changeSouvenirCart('${s.id}', -1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-black text-sm">−</button>
+              <span class="text-xs font-black ${qty > 0 ? "text-amber-300" : "text-zinc-400"}">${qty} ш</span>
+              <button type="button" onclick="changeSouvenirCart('${s.id}', 1)" class="w-7 h-7 rounded-lg bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-sm">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function calculateCurrentOrderTotals() {
+      const frame = frames.find(f => f.id === selectedFrameId) || frames[0] || DEFAULT_FRAMES[0];
+      const wCm = Math.max(10, Number(document.getElementById("frameWidthCmInput")?.value || 30));
+      const hCm = Math.max(10, Number(document.getElementById("frameHeightCmInput")?.value || 40));
+      const qty = Math.max(1, Number(document.getElementById("frameQuantityInput")?.value || 1));
+      const matEnabled = Boolean(document.getElementById("matEnabledCheckbox")?.checked);
+      const includePrint = Boolean(document.getElementById("includePhotoPrintCheckbox")?.checked);
+      const glassMode = document.querySelector('input[name="glassOptionMode"]:checked')?.value || "with_glass";
+      const includeGlass = glassMode === "with_glass";
+
+      const perimeterMeters = ((wCm + hCm) * 2) / 100;
+      const areaSqm = (wCm / 100) * (hCm / 100);
+
+      let unitPrice = perimeterMeters * Number(frame.pricePerMeter || 20000);
+      if (includePrint) unitPrice += areaSqm * Number(rates.printPerSqm || 25000);
+      if (includeGlass) unitPrice += areaSqm * Number(rates.glassPerSqm || 18000);
+      if (matEnabled) unitPrice += areaSqm * Number(rates.matPerSqm || 12000);
+      unitPrice += Number(rates.laborFee || 5000);
+      unitPrice = Math.round(unitPrice / 100) * 100;
+
+      const framesSubtotal = unitPrice * qty;
+      const souvenirsSubtotal = souvenirs.reduce((sum, s) => sum + getEffectiveSouvenirUnitPrice(s.price) * Number(s.cartQty || 0), 0);
+      const grandTotal = framesSubtotal + souvenirsSubtotal;
+      const deposit80 = Math.round((grandTotal * 0.8) / 100) * 100;
+
+      return { frame, wCm, hCm, qty, unitPrice, framesSubtotal, souvenirsSubtotal, grandTotal, deposit80 };
+    }
+
+    function recalculateAndRenderAll() {
+      const calc = calculateCurrentOrderTotals();
+      const matEnabled = Boolean(document.getElementById("matEnabledCheckbox")?.checked);
+      const matCm = Number(document.getElementById("matWidthSlider")?.value || 3);
+
+      const matBody = document.getElementById("matControlsBody");
+      if (matBody) matBody.style.opacity = matEnabled ? "1" : "0.45";
+      const matLbl = document.getElementById("matWidthCmLabel");
+      if (matLbl) matLbl.textContent = `${matCm.toFixed(1)} см`;
+
+      const summaryLbl = document.getElementById("selectedFrameSummaryLabel");
+      if (summaryLbl) summaryLbl.textContent = `№${calc.frame.codeNumber} ${calc.frame.name}`;
+      const quickFrameLbl = document.getElementById("quickBtnFrameName");
+      if (quickFrameLbl) quickFrameLbl.textContent = `№${calc.frame.codeNumber} ${calc.frame.name}`;
+      const quickMatLbl = document.getElementById("quickBtnMatName");
+      if (quickMatLbl) {
+        const activeMat = matStyles.find(m => m.id === selectedMatStyleId);
+        quickMatLbl.textContent = matEnabled
+          ? `${matCm.toFixed(1)} см • ${activeMat ? activeMat.name : "Идэвхтэй"}`
+          : "Дотор хүрээгүй";
+      }
+      const badgeEl = document.getElementById("liveAspectBadge");
+      if (badgeEl) badgeEl.textContent = `${calc.wCm} × ${calc.hCm} см`;
+
+      document.getElementById("unitFramePriceDisplay").textContent = formatMNT(calc.unitPrice);
+      document.getElementById("qtySummaryCount").textContent = calc.qty;
+      document.getElementById("framesSubtotalDisplay").textContent = formatMNT(calc.framesSubtotal);
+      document.getElementById("souvenirsSubtotalDisplay").textContent = formatMNT(calc.souvenirsSubtotal);
+      document.getElementById("grandTotalDisplay").textContent = formatMNT(calc.grandTotal);
+      document.getElementById("deposit80Display").textContent = formatMNT(calc.deposit80);
+
+      updateLiveFrameVisual();
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. CUSTOMER CHECKOUT & TELEGRAM PHOTO + ORDER SYNC
+    // -----------------------------------------------------------------------
+    function toggleDeliveryAddressField() {
+      const mode = document.querySelector('input[name="deliveryMode"]:checked')?.value || "pickup";
+      const addrInp = document.getElementById("custAddressInput");
+      if (!addrInp) return;
+      if (mode === "delivery") addrInp.classList.remove("hidden");
+      else addrInp.classList.add("hidden");
+    }
+
+    function copyBankAccountNumber() {
+      const acc = rates.bankAccount || "5000000000";
+      const temp = document.createElement("textarea");
+      temp.value = acc;
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand("copy"); showToast("📋 Дансны дугаар хуулагдлаа: " + acc); } catch (e) {}
+      document.body.removeChild(temp);
+    }
+
+    async function handleReceiptUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const dataUrl = await compressImageDataUrl(file, 950, 0.82);
+      if (!dataUrl) return;
+      paymentReceiptDataUrl = dataUrl;
+      const st = document.getElementById("receiptFileStatus");
+      if (st) {
+        st.textContent = `✅ Баримт хавсаргагдлаа (${file.name})`;
+        st.className = "text-[11px] text-emerald-300 font-bold truncate";
+      }
+      showToast("🧾 Гүйлгээний баримт амжилттай орлоо!");
+    }
+
+    function dataUrlToBlob(dataUrl) {
+      const parts = dataUrl.split(",");
+      const mime = parts[0].match(/:(.*?);/)[1] || "image/jpeg";
+      const bin = atob(parts[1]);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    }
+
+    async function sendTelegramPhotoSafe(token, chatId, dataUrl, captionText) {
+      if (!token || !chatId || !dataUrl || !dataUrl.startsWith("data:image")) return false;
+      try {
+        const blob = dataUrlToBlob(dataUrl);
+        const fd = new FormData();
+        fd.append("chat_id", chatId);
+        fd.append("photo", blob, "image.jpg");
+        if (captionText) fd.append("caption", captionText.slice(0, 1020));
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, {
+          method: "POST",
+          body: fd
+        });
+        const json = await res.json();
+        return Boolean(json && json.ok);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function submitCustomerOrder() {
+      const name = (document.getElementById("custNameInput")?.value || "").trim();
+      const phone = (document.getElementById("custPhoneInput")?.value || "").trim();
+      const deliveryMode = document.querySelector('input[name="deliveryMode"]:checked')?.value || "pickup";
+      const address = (document.getElementById("custAddressInput")?.value || "").trim();
+
+      if (!name) { showToast("⚠️ Захиалагчийн нэрээ оруулна уу!"); return; }
+      if (!phone) { showToast("⚠️ Утасны дугаараа оруулна уу!"); return; }
+      if (deliveryMode === "delivery" && !address) { showToast("⚠️ Хүргүүлэх хаягаа оруулна уу!"); return; }
+      if (!paymentReceiptDataUrl) { showToast("⚠️ Урьдчилгаа 80% төлсөн баримтын зургаа оруулна уу!"); return; }
+
+      const calc = calculateCurrentOrderTotals();
+      const selectedSouvenirObjs = souvenirs.filter(s => Number(s.cartQty || 0) > 0);
+      const selectedSouvenirs = selectedSouvenirObjs.map(s => `${s.name} (${s.cartQty}ш)`).join(", ");
+      const orderId = "SH-" + String(Date.now()).slice(-6);
+
+      // Capture live framed preview canvas BEFORE clearing
+      const previewCanvas = document.getElementById("liveFrameCanvas");
+      const framePreviewDataUrl = previewCanvas ? previewCanvas.toDataURL("image/jpeg", 0.88) : "";
+      const receiptCopyDataUrl = paymentReceiptDataUrl;
+      const customerOrigPhotoCopy = customerPhotoDataUrl;
+
+      const newOrder = {
+        id: orderId,
+        createdAt: new Date().toLocaleString("mn-MN"),
+        customerName: name,
+        customerPhone: phone,
+        frameName: `№${calc.frame.codeNumber} ${calc.frame.name}`,
+        dimensions: `${calc.wCm} × ${calc.hCm} см`,
+        quantity: calc.qty,
+        souvenirsText: selectedSouvenirs || "-",
+        souvenirItems: selectedSouvenirObjs.map(s => ({
+          name: s.name,
+          qty: Number(s.cartQty || 0),
+          price: getEffectiveSouvenirUnitPrice(s.price),
+          img: s.img || ""
+        })),
+        deliveryMethod: deliveryMode === "delivery" ? "Хүргэлтээр" : "Очиж авах",
+        deliveryAddress: deliveryMode === "delivery" ? address : "Урлангаас очиж авна",
+        totalAmount: calc.grandTotal,
+        deposit80: calc.deposit80,
+        framePreviewDataUrl: framePreviewDataUrl,
+        receiptDataUrl: receiptCopyDataUrl,
+        photoDataUrl: customerOrigPhotoCopy,
+        status: "Шинэ захиалга"
+      };
+
+      orderHistory.unshift(newOrder);
+      updateOrderCountBadge();
+      persistAllStudioState(false);
+
+      // Show instant confirmation modal
+      const box = document.getElementById("orderSuccessSummaryBox");
+      if (box) {
+        box.innerHTML = `
+          <div class="flex justify-between"><span class="text-zinc-400">Захиалгын дугаар:</span><strong class="text-amber-300 font-mono">#${orderId}</strong></div>
+          <div class="flex justify-between"><span class="text-zinc-400">Захиалагч:</span><strong>${name} (${phone})</strong></div>
+          <div class="flex justify-between"><span class="text-zinc-400">Сонгосон жааз:</span><strong>№${calc.frame.codeNumber} ${calc.frame.name} • ${calc.wCm}×${calc.hCm}см (${calc.qty}ш)</strong></div>
+          ${selectedSouvenirs ? `<div class="flex justify-between"><span class="text-zinc-400">Бэлэг дурсгал:</span><strong>${selectedSouvenirs}</strong></div>` : ""}
+          <div class="flex justify-between border-t border-zinc-800 pt-1.5"><span class="text-zinc-400">Нийт дүн:</span><strong class="text-emerald-400 text-sm">${formatMNT(calc.grandTotal)}</strong></div>
+        `;
+      }
+      openModal("orderSuccessModal");
+      showToast("✅ Захиалга амжилттай хийлээ!");
+
+      // Send Telegram receipt photo + order details + ordered framed preview photo
+      if (rates.tgBotToken && rates.tgChatId) {
+        const caption = `🆕 ШИНЭ ЗАХИАЛГА #${orderId}\n👤 Нэр: ${name}\n📞 Утас: ${phone}\n🖼️ Жааз: №${calc.frame.codeNumber} ${calc.frame.name} (${calc.wCm}×${calc.hCm}см, ${calc.qty}ш)\n🎁 Бэлэг дурсгал: ${selectedSouvenirs || "Байхгүй"}\n🚚 Хүргэлт: ${newOrder.deliveryMethod} (${newOrder.deliveryAddress})\n💰 Нийт: ${formatMNT(calc.grandTotal)} | Урьдчилгаа 80%: ${formatMNT(calc.deposit80)}\n🧾 Гүйлгээ хийсэн баримтын зураг:`;
+        try {
+          const sentReceipt = await sendTelegramPhotoSafe(rates.tgBotToken, rates.tgChatId, receiptCopyDataUrl, caption);
+          if (!sentReceipt) {
+            await fetch(`https://api.telegram.org/bot${rates.tgBotToken}/sendMessage`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ chat_id: rates.tgChatId, text: caption })
+            });
+          }
+          if (framePreviewDataUrl) {
+            await sendTelegramPhotoSafe(rates.tgBotToken, rates.tgChatId, framePreviewDataUrl, `🖼️ Захиалсан жаазны зураг (#${orderId}) — №${calc.frame.codeNumber} ${calc.frame.name} (${calc.wCm}×${calc.hCm}см)`);
+          }
+          if (customerOrigPhotoCopy) {
+            await sendTelegramPhotoSafe(rates.tgBotToken, rates.tgChatId, customerOrigPhotoCopy, `📷 Хэвлэх эх зураг (#${orderId})`);
+          }
+          const firstSouvenirWithImg = selectedSouvenirObjs.find(s => s.img);
+          if (firstSouvenirWithImg) {
+            await sendTelegramPhotoSafe(rates.tgBotToken, rates.tgChatId, firstSouvenirWithImg.img, `🎁 Захиалсан бүтээгдэхүүн: ${firstSouvenirWithImg.name} (#${orderId})`);
+          }
+        } catch (e) {}
+      }
+
+      // Reset receipt input for next order
+      paymentReceiptDataUrl = "";
+      const recInp = document.getElementById("paymentReceiptInput");
+      if (recInp) recInp.value = "";
+      const stEl = document.getElementById("receiptFileStatus");
+      if (stEl) {
+        stEl.textContent = "Урьдчилгаа 80% шилжүүлсэн баримтаа хавсаргана уу";
+        stEl.className = "text-[11px] text-zinc-400";
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. ADMIN PIN + 6-DIGIT TELEGRAM 2FA GATE
+    // -----------------------------------------------------------------------
+    function requestProtectedAction(actionType) {
+      pendingProtectedAction = actionType;
+      document.getElementById("pinStepOneBox").classList.remove("hidden");
+      document.getElementById("pinStepTwoBox").classList.add("hidden");
+      document.getElementById("pinErrorMsg").classList.add("hidden");
+      document.getElementById("otpErrorMsg").classList.add("hidden");
+      document.getElementById("pinGateInput").value = "";
+      document.getElementById("tgOtpInput").value = "";
+      openModal("pinGateModal");
+      setTimeout(() => document.getElementById("pinGateInput")?.focus(), 100);
+    }
+
+    async function verifyAdminPinStepOne() {
+      const entered = (document.getElementById("pinGateInput")?.value || "").trim();
+      const expected = String(rates.adminPin || "1234").trim();
+      if (entered !== expected) {
+        document.getElementById("pinErrorMsg").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("pinErrorMsg").classList.add("hidden");
+
+      // If Telegram Token & Chat ID are configured, require 6-digit Telegram OTP
+      if (rates.tgBotToken && rates.tgChatId) {
+        generatedTelegramOtp = String(Math.floor(100000 + Math.random() * 900000));
+        const btn = document.getElementById("pinStepOneBtn");
+        if (btn) btn.textContent = "Код илгээж байна...";
+        try {
+          const res = await fetch(`https://api.telegram.org/bot${rates.tgBotToken}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: rates.tgChatId,
+              text: `🔐 Сүлд Хийц ХХК — Админ нэвтрэх нэг удаагийн код: ${generatedTelegramOtp}`
+            })
+          });
+          const data = await res.json();
+          if (btn) btn.textContent = "Үргэлжлүүлэх";
+          if (data && data.ok) {
+            document.getElementById("pinStepOneBox").classList.add("hidden");
+            document.getElementById("pinStepTwoBox").classList.remove("hidden");
+            setTimeout(() => document.getElementById("tgOtpInput")?.focus(), 100);
+            return;
+          }
+        } catch (e) {
+          if (btn) btn.textContent = "Үргэлжлүүлэх";
+        }
+      }
+
+      // Fallback if Telegram not configured yet
+      completeProtectedActionAccess();
+    }
+
+    function verifyTelegramOtpStepTwo() {
+      const enteredOtp = (document.getElementById("tgOtpInput")?.value || "").trim();
+      if (!enteredOtp || enteredOtp !== generatedTelegramOtp) {
+        document.getElementById("otpErrorMsg").classList.remove("hidden");
+        return;
+      }
+      generatedTelegramOtp = "";
+      completeProtectedActionAccess();
+    }
+
+    function completeProtectedActionAccess() {
+      closeModal("pinGateModal");
+      if (pendingProtectedAction === "editMode") {
+        isEditMode = true;
+        document.body.classList.add("edit-mode-active");
+        document.getElementById("editModeBanner")?.classList.remove("hidden");
+        document.getElementById("editModeBtnLabel").textContent = "Засаж байна";
+        showToast("✏️ Шууд засварлах горим идэвхжлээ!");
+      } else if (pendingProtectedAction === "orders") {
+        openModal("orderHistoryModal");
+        renderOrderHistoryItems();
+        refreshAllOrdersNow();
+      } else if (pendingProtectedAction === "admin") {
+        populateAdminSettingsForm();
+        openModal("adminSettingsModal");
+      }
+    }
+
+    function exitEditMode() {
+      isEditMode = false;
+      document.body.classList.remove("edit-mode-active");
+      document.getElementById("editModeBanner")?.classList.add("hidden");
+      document.getElementById("editModeBtnLabel").textContent = "Засах";
+      showToast("✅ Засварлах горим хаагдлаа.");
+    }
+
+    // -----------------------------------------------------------------------
+    // 12. QUICK ITEM EDITOR (FRAMES & SOUVENIRS)
+    // -----------------------------------------------------------------------
+    function openQuickItemEditor(type, id) {
+      document.getElementById("qeItemType").value = type;
+      document.getElementById("qeItemId").value = id || "";
+      qeDraftCornerImg = "";
+      qeDraftEdgeImg = "";
+      qeDraftSouvenirImg = "";
+
+      const isFrame = type === "frame";
+      const isMat = type === "mat";
+      document.getElementById("qeCodeRow").classList.toggle("hidden", !isFrame);
+      document.getElementById("qeFramePricingFields").classList.toggle("hidden", !isFrame);
+      document.getElementById("qeFrameTwoPartImages").classList.toggle("hidden", !isFrame);
+      document.getElementById("qeSouvenirFields").classList.toggle("hidden", isFrame);
+      document.getElementById("qeSouvenirPriceStockRow").classList.toggle("hidden", isMat);
+
+      const delBtn = document.getElementById("qeDeleteBtn");
+      delBtn.classList.toggle("hidden", !id);
+
+      if (isFrame) {
+        const item = frames.find(f => f.id === id);
+        document.getElementById("quickEditorTitle").textContent = item ? `🖼️ №${item.codeNumber} Хүрээ засах` : "🖼️ Шинэ хүрээ нэмэх";
+        document.getElementById("qeItemCode").value = item ? item.codeNumber : String(frames.length + 1);
+        document.getElementById("qeItemName").value = item ? item.name : "";
+        document.getElementById("qeFramePricePerMeter").value = item ? item.pricePerMeter : 22000;
+        document.getElementById("qeFrameColorHex").value = item ? item.colorHex : "#92400e";
+        qeDraftCornerImg = item?.cornerImg || "";
+        qeDraftEdgeImg = item?.edgeImg || "";
+
+        const cPrev = document.getElementById("qeCornerImgPreview");
+        const ePrev = document.getElementById("qeEdgeImgPreview");
+        cPrev.src = qeDraftCornerImg; cPrev.classList.toggle("hidden", !qeDraftCornerImg);
+        ePrev.src = qeDraftEdgeImg; ePrev.classList.toggle("hidden", !qeDraftEdgeImg);
+      } else if (isMat) {
+        const item = matStyles.find(m => m.id === id);
+        document.getElementById("quickEditorTitle").textContent = item ? "🎨 Дотор хүрээ засах" : "🎨 Шинэ дотор хүрээ нэмэх";
+        document.getElementById("qeItemName").value = item ? item.name : "";
+        document.getElementById("qeSouvenirImgBtnLabel").textContent = "📷 Дотор хүрээний зураг сонгох";
+        qeDraftSouvenirImg = item?.img || "";
+
+        const sPrev = document.getElementById("qeSouvenirImgPreview");
+        sPrev.src = qeDraftSouvenirImg; sPrev.classList.toggle("hidden", !qeDraftSouvenirImg);
+      } else {
+        const item = souvenirs.find(s => s.id === id);
+        document.getElementById("quickEditorTitle").textContent = item ? "🎁 Бүтээгдэхүүн засах" : "🎁 Шинэ бүтээгдэхүүн нэмэх";
+        document.getElementById("qeItemName").value = item ? item.name : "";
+        document.getElementById("qeSouvenirPrice").value = item ? item.price : 25000;
+        document.getElementById("qeSouvenirStock").value = item ? item.stock : 10;
+        document.getElementById("qeSouvenirImgBtnLabel").textContent = "📷 Барааны зураг сонгох";
+        qeDraftSouvenirImg = item?.img || "";
+
+        const sPrev = document.getElementById("qeSouvenirImgPreview");
+        sPrev.src = qeDraftSouvenirImg; sPrev.classList.toggle("hidden", !qeDraftSouvenirImg);
+      }
+
+      openModal("quickItemEditorModal");
+    }
+
+    async function handleQuickEditorFile(event, slot) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const dataUrl = await compressImageDataUrl(file, 450, 0.82);
+      if (!dataUrl) return;
+      if (slot === "corner") {
+        qeDraftCornerImg = dataUrl;
+        const el = document.getElementById("qeCornerImgPreview");
+        el.src = dataUrl; el.classList.remove("hidden");
+      } else if (slot === "edge") {
+        qeDraftEdgeImg = dataUrl;
+        const el = document.getElementById("qeEdgeImgPreview");
+        el.src = dataUrl; el.classList.remove("hidden");
+      } else if (slot === "souvenir") {
+        qeDraftSouvenirImg = dataUrl;
+        const el = document.getElementById("qeSouvenirImgPreview");
+        el.src = dataUrl; el.classList.remove("hidden");
+      }
+    }
+
+    function saveQuickEditorItem() {
+      const type = document.getElementById("qeItemType").value;
+      const id = document.getElementById("qeItemId").value;
+      const name = (document.getElementById("qeItemName").value || "").trim() || "Шинэ загвар";
+
+      if (type === "frame") {
+        const codeNumber = (document.getElementById("qeItemCode").value || "").trim() || String(frames.length + 1);
+        const pricePerMeter = Math.max(1000, Number(document.getElementById("qeFramePricePerMeter").value || 20000));
+        const colorHex = document.getElementById("qeFrameColorHex").value || "#92400e";
+
+        if (id) {
+          const idx = frames.findIndex(f => f.id === id);
+          if (idx !== -1) {
+            frames[idx] = { ...frames[idx], codeNumber, name, pricePerMeter, colorHex, cornerImg: qeDraftCornerImg, edgeImg: qeDraftEdgeImg };
+          }
+        } else {
+          const newId = "f_" + Date.now();
+          frames.push({ id: newId, codeNumber, name, pricePerMeter, colorHex, cornerImg: qeDraftCornerImg, edgeImg: qeDraftEdgeImg });
+          selectedFrameId = newId;
+        }
+        renderFramePaletteList();
+        recalculateAndRenderAll();
+      } else if (type === "mat") {
+        if (id) {
+          const idx = matStyles.findIndex(m => m.id === id);
+          if (idx !== -1) {
+            matStyles[idx] = { ...matStyles[idx], name, img: qeDraftSouvenirImg };
+          }
+          selectMatStyle(id);
+        } else {
+          const newId = "m_" + Date.now();
+          matStyles.push({ id: newId, name, colorHex: "#ffffff", img: qeDraftSouvenirImg });
+          selectMatStyle(newId);
+        }
+        renderMatStylesList();
+      } else {
+        const price = Math.max(500, Number(document.getElementById("qeSouvenirPrice").value || 15000));
+        const stock = Math.max(0, Number(document.getElementById("qeSouvenirStock").value || 0));
+        if (id) {
+          const idx = souvenirs.findIndex(s => s.id === id);
+          if (idx !== -1) {
+            souvenirs[idx] = { ...souvenirs[idx], name, price, stock, img: qeDraftSouvenirImg };
+          }
+        } else {
+          souvenirs.push({ id: "s_" + Date.now(), name, price, stock, img: qeDraftSouvenirImg, cartQty: 0 });
+        }
+        renderSouvenirsRow();
+        recalculateAndRenderAll();
+      }
+
+      persistAllStudioState(true);
+      closeModal("quickItemEditorModal");
+      showToast("✅ Амжилттай хадгалж шинэчиллээ!");
+    }
+
+    function deleteQuickEditorItem() {
+      const type = document.getElementById("qeItemType").value;
+      const id = document.getElementById("qeItemId").value;
+      if (!id) return;
+      if (type === "frame") {
+        if (frames.length <= 1) { showToast("⚠️ Хамгийн багадаа 1 хүрээ үлдэх ёстой."); return; }
+        frames = frames.filter(f => f.id !== id);
+        if (!frames.some(f => f.id === selectedFrameId)) selectedFrameId = frames[0].id;
+        renderFramePaletteList();
+      } else if (type === "mat") {
+        if (matStyles.length <= 1) { showToast("⚠️ Хамгийн багадаа 1 дотор хүрээ үлдэх ёстой."); return; }
+        matStyles = matStyles.filter(m => m.id !== id);
+        selectMatStyle(matStyles[0].id);
+        renderMatStylesList();
+      } else {
+        souvenirs = souvenirs.filter(s => s.id !== id);
+        renderSouvenirsRow();
+      }
+      recalculateAndRenderAll();
+      persistAllStudioState(true);
+      closeModal("quickItemEditorModal");
+      showToast("🗑️ Устгагдлаа.");
+    }
+
+    // -----------------------------------------------------------------------
+    // 13. ADMIN ORDER HISTORY (COMPACT LIST + CLICK FOR FULL DETAIL)
+    // -----------------------------------------------------------------------
+    function updateOrderCountBadge() {
+      const b = document.getElementById("orderCountBadge");
+      if (b) b.textContent = String(orderHistory.length);
+    }
+
+    function renderOrderHistoryItems() {
+      const container = document.getElementById("orderHistoryListContainer");
+      if (!container) return;
+      const query = (document.getElementById("orderHistorySearchInput")?.value || "").trim().toLowerCase();
+      const list = orderHistory.filter(o =>
+        !query ||
+        (o.customerName || "").toLowerCase().includes(query) ||
+        (o.customerPhone || "").toLowerCase().includes(query) ||
+        (o.id || "").toLowerCase().includes(query)
+      );
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-zinc-400">Одоогоор бүртгэгдсэн захиалга алга байна.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((o, idx) => `
+        <div role="button" tabindex="0" onclick="openOrderDetailModal('${String(o.id).replace(/'/g, "")}')" class="w-full text-left p-3.5 rounded-2xl bg-zinc-950/90 hover:bg-zinc-900 border border-zinc-800 hover:border-amber-400/60 transition flex items-center justify-between gap-3 cursor-pointer">
+          <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-zinc-950 font-mono font-black text-xs shrink-0">#${o.id}</span>
+            <span class="font-black text-white text-xs sm:text-sm truncate">${o.customerName || "Нэргүй"}</span>
+            <span class="text-sky-300 font-bold text-xs shrink-0">📞 ${o.customerPhone || "-"}</span>
+          </div>
+          <button type="button" onclick="event.stopPropagation(); openOrderDetailModal('${String(o.id).replace(/'/g, "")}')" class="px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-[11px] shrink-0 shadow">
+            Үзэх →
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function openOrderDetailModal(orderId) {
+      const targetId = String(orderId || "").replace(/^#/, "").trim();
+      const o = orderHistory.find(item => String(item.id || "").replace(/^#/, "").trim() === targetId) || orderHistory[0];
+      if (!o) {
+        showToast("⚠️ Захиалгын мэдээлэл олдсонгүй.");
+        return;
+      }
+
+      const numEl = document.getElementById("odModalOrderNumber");
+      const titleEl = document.getElementById("odModalCustomerTitle");
+      const bodyEl = document.getElementById("orderDetailModalBody");
+
+      if (numEl) numEl.textContent = `#${o.id}`;
+      if (titleEl) titleEl.textContent = `${o.customerName || "Нэргүй"} • 📞 ${o.customerPhone || "-"}`;
+
+      const souvenirCardsHtml = Array.isArray(o.souvenirItems) && o.souvenirItems.length > 0
+        ? o.souvenirItems.map(s => `
+            <div class="flex items-center gap-2.5 p-2 rounded-xl bg-zinc-900 border border-zinc-800">
+              ${s.img
+                ? `<img src="${s.img}" alt="${s.name}" class="w-14 h-14 rounded-lg object-cover border border-amber-400/40 shrink-0" />`
+                : `<div class="w-14 h-14 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-center text-xl shrink-0">🎁</div>`
+              }
+              <div class="min-w-0 flex-1">
+                <p class="font-extrabold text-white truncate">${s.name}</p>
+                <p class="text-[11px] text-amber-300 font-bold">${s.qty} ш × ${formatMNT(s.price)}</p>
+              </div>
+            </div>
+          `).join("")
+        : (o.souvenirsText && o.souvenirsText !== "-"
+            ? `<div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-amber-200 font-bold">🎁 ${o.souvenirsText}</div>`
+            : `<div class="text-zinc-500 text-[11px]">Бэлэг дурсгал захиалаагүй</div>`);
+
+      if (bodyEl) {
+        bodyEl.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-zinc-950/90 border border-zinc-800 grid grid-cols-1 sm:grid-cols-2 gap-2 text-zinc-200">
+            <div>🖼️ <strong>Жааз:</strong> ${o.frameName || "-"}</div>
+            <div>📐 <strong>Хэмжээ / Тоо:</strong> ${o.dimensions || "-"} (${o.quantity || 1} ш)</div>
+            <div>🚚 <strong>Хүргэлт:</strong> ${o.deliveryMethod || "-"} — ${o.deliveryAddress || "-"}</div>
+            <div>🕒 <strong>Огноо:</strong> ${o.createdAt || "-"}</div>
+            <div class="sm:col-span-2 pt-1 border-t border-zinc-800 flex flex-wrap justify-between gap-2">
+              <span>💰 <strong>Нийт дүн:</strong> <span class="text-emerald-400 font-black">${formatMNT(o.totalAmount)}</span></span>
+              <span>💳 <strong>Урьдчилгаа 80%:</strong> <span class="text-amber-300 font-black">${formatMNT(o.deposit80)}</span></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-2xl bg-zinc-950/90 border border-amber-400/30 space-y-2">
+              <p class="font-black text-amber-300">🖼️ Захиалсан жаазны зураг:</p>
+              ${o.framePreviewDataUrl
+                ? `<img src="${o.framePreviewDataUrl}" alt="Захиалсан жааз" class="w-full max-h-60 object-contain rounded-xl bg-zinc-900 p-2 border border-zinc-800" />`
+                : `<div class="p-6 rounded-xl bg-zinc-900 text-center text-zinc-400">${o.frameName || "Жаазны зураг хадгалагдаагүй"}</div>`
+              }
+            </div>
+
+            <div class="p-3 rounded-2xl bg-zinc-950/90 border border-zinc-800 space-y-2">
+              <p class="font-black text-amber-300">🎁 Захиалсан бараа &amp; Бүтээгдэхүүн:</p>
+              <div class="space-y-2">${souvenirCardsHtml}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${o.receiptDataUrl ? `
+              <div class="p-3 rounded-2xl bg-zinc-950/90 border border-emerald-400/30 space-y-2">
+                <p class="font-black text-emerald-300">🧾 Гүйлгээ хийсэн баримт:</p>
+                <a href="${o.receiptDataUrl}" target="_blank">
+                  <img src="${o.receiptDataUrl}" alt="Гүйлгээний баримт" class="w-full max-h-52 object-contain rounded-xl bg-zinc-900 border border-zinc-800" />
+                </a>
+              </div>
+            ` : ""}
+            ${o.photoDataUrl ? `
+              <div class="p-3 rounded-2xl bg-zinc-950/90 border border-sky-400/30 space-y-2">
+                <p class="font-black text-sky-300">📷 Хэвлэх эх зураг:</p>
+                <a href="${o.photoDataUrl}" target="_blank">
+                  <img src="${o.photoDataUrl}" alt="Хэвлэх эх зураг" class="w-full max-h-52 object-contain rounded-xl bg-zinc-900 border border-zinc-800" />
+                </a>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      openModal("orderDetailModal");
+    }
+
+    async function refreshAllOrdersNow() {
+      // Pull any recent order messages from Telegram Bot updates if available
+      if (rates.tgBotToken) {
+        try {
+          const res = await fetch(`https://api.telegram.org/bot${rates.tgBotToken}/getUpdates?limit=50`);
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.result)) {
+            let added = 0;
+            for (const upd of data.result) {
+              const msg = upd.message || upd.channel_post;
+              const txt = (msg && (msg.caption || msg.text)) || "";
+              const idMatch = txt.match(/#(SH-\d+)/);
+              if (idMatch && !orderHistory.some(o => o.id === idMatch[1])) {
+                const nameMatch = txt.match(/Нэр:\s*([^\n]+)/);
+                const phoneMatch = txt.match(/Утас:\s*([^\n]+)/);
+                const frameMatch = txt.match(/Жааз:\s*([^\n]+)/);
+                const giftMatch = txt.match(/Бэлэг дурсгал:\s*([^\n]+)/);
+                const delivMatch = txt.match(/Хүргэлт:\s*([^\n]+)/);
+                const totalMatch = txt.match(/Нийт:\s*([0-9,]+₮)/);
+                orderHistory.unshift({
+                  id: idMatch[1],
+                  createdAt: new Date((msg.date || Date.now() / 1000) * 1000).toLocaleString("mn-MN"),
+                  customerName: nameMatch ? nameMatch[1].trim() : "Telegram захиалга",
+                  customerPhone: phoneMatch ? phoneMatch[1].trim() : "-",
+                  frameName: frameMatch ? frameMatch[1].trim() : "-",
+                  dimensions: "",
+                  quantity: 1,
+                  souvenirsText: giftMatch ? giftMatch[1].trim() : "-",
+                  souvenirItems: [],
+                  deliveryMethod: delivMatch ? delivMatch[1].trim() : "-",
+                  deliveryAddress: "",
+                  totalAmount: totalMatch ? Number(totalMatch[1].replace(/[^0-9]/g, "")) : 0,
+                  deposit80: 0,
+                  framePreviewDataUrl: "",
+                  receiptDataUrl: "",
+                  photoDataUrl: ""
+                });
+                added++;
+              }
+            }
+            if (added > 0) {
+              updateOrderCountBadge();
+              persistAllStudioState(false);
+              renderOrderHistoryItems();
+              showToast(`🔄 ${added} шинэ захиалга татагдлаа!`);
+            }
+          }
+        } catch (e) {}
+      }
+      renderOrderHistoryItems();
+    }
+
+    function clearAllOrders() {
+      orderHistory = [];
+      updateOrderCountBadge();
+      persistAllStudioState(false);
+      renderOrderHistoryItems();
+      showToast("🗑️ Захиалгын түүх цэвэрлэгдлээ.");
+    }
+
+    // -----------------------------------------------------------------------
+    // 14. ADMIN SETTINGS MODAL & GITHUB LIVE SYNC
+    // -----------------------------------------------------------------------
+    function populateAdminSettingsForm() {
+      document.getElementById("adminBrandTitleInput").value = rates.brandTitle || "";
+      document.getElementById("adminBrandSubtitleInput").value = rates.brandSubtitle || "";
+      document.getElementById("adminPinCodeInput").value = rates.adminPin || "1234";
+      document.getElementById("adminFontFamilySelect").value = rates.fontFamily || "'Inter', sans-serif";
+      document.getElementById("adminBankNameInput").value = rates.bankName || "";
+      document.getElementById("adminBankAccountInput").value = rates.bankAccount || "";
+      document.getElementById("adminBankOwnerInput").value = rates.bankOwner || "";
+      document.getElementById("adminPrintSqmInput").value = rates.printPerSqm || 25000;
+      document.getElementById("adminGlassSqmInput").value = rates.glassPerSqm || 18000;
+      document.getElementById("adminMatSqmInput").value = rates.matPerSqm || 12000;
+      document.getElementById("adminLaborFeeInput").value = rates.laborFee || 5000;
+      document.getElementById("adminCompanyIntroInput").value = rates.companyIntro || "";
+      document.getElementById("adminIntroVideoUrlInput").value = (rates.companyIntroVideo && !rates.companyIntroVideo.startsWith("data:")) ? rates.companyIntroVideo : "";
+      const mediaSt = document.getElementById("adminIntroMediaStatus");
+      if (mediaSt) {
+        const parts = [];
+        if (rates.companyIntroImg) parts.push("✅ Зураг орсон");
+        if (rates.companyIntroVideo) parts.push("✅ Бичлэг орсон");
+        mediaSt.textContent = parts.length ? parts.join(" • ") : "Зураг эсвэл богино бичлэг оруулаагүй байна.";
+      }
+      document.getElementById("adminCompanyAddressInput").value = rates.companyAddress || "";
+      document.getElementById("adminCompanyPhoneInput").value = rates.companyPhone || "";
+      document.getElementById("adminPromoEnabledCheckbox").checked = rates.promoEnabled !== false;
+      document.getElementById("adminPromoTitleInput").value = rates.promoTitle || DEFAULT_RATES.promoTitle;
+      document.getElementById("adminPromoTextInput").value = rates.promoText || DEFAULT_RATES.promoText;
+      document.getElementById("adminPromoStartDateInput").value = rates.promoStartDate || "";
+      document.getElementById("adminPromoEndDateInput").value = rates.promoEndDate || "";
+      document.getElementById("adminPromoDiscountPercentInput").value = Number(rates.promoDiscountPercent || 0);
+      document.getElementById("adminFacebookUrlInput").value = rates.facebookUrl || "";
+      document.getElementById("adminInstagramUrlInput").value = rates.instagramUrl || "";
+      document.getElementById("adminTiktokUrlInput").value = rates.tiktokUrl || "";
+      document.getElementById("adminYoutubeUrlInput").value = rates.youtubeUrl || "";
+      document.getElementById("adminTgTokenInput").value = rates.tgBotToken || "";
+      document.getElementById("adminTgChatIdInput").value = rates.tgChatId || "8224829610";
+      document.getElementById("ghOwnerInput").value = rates.ghOwner || "ureleee";
+      document.getElementById("ghRepoInput").value = rates.ghRepo || "Hovd-beleg-dursgal-jaaz";
+      document.getElementById("ghTokenInput").value = rates.ghToken || "";
+
+      const logoPrevImg = document.getElementById("adminLogoPreviewImg");
+      const logoPrevTxt = document.getElementById("adminLogoPreviewText");
+      if (rates.brandLogoUrl && logoPrevImg && logoPrevTxt) {
+        logoPrevImg.src = rates.brandLogoUrl;
+        logoPrevImg.classList.remove("hidden");
+        logoPrevTxt.classList.add("hidden");
+      } else if (logoPrevImg && logoPrevTxt) {
+        logoPrevImg.classList.add("hidden");
+        logoPrevTxt.classList.remove("hidden");
+      }
+
+      renderAdminMatColorsList();
+    }
+
+    async function handleAdminLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const dataUrl = await compressImageDataUrl(file, 320, 0.85);
+      if (dataUrl) {
+        rates.brandLogoUrl = dataUrl;
+        populateAdminSettingsForm();
+        applyBrandAndThemeUI();
+        showToast("📷 Лого зураг орлоо!");
+      }
+    }
+
+    async function handleAdminIntroMediaUpload(event, kind) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (kind === "image") {
+        const dataUrl = await compressImageDataUrl(file, 1100, 0.84);
+        if (dataUrl) {
+          rates.companyIntroImg = dataUrl;
+          showToast("📷 Танилцуулгын зураг орлоо!");
+        }
+      } else if (kind === "video") {
+        if (file.size > 15 * 1024 * 1024) {
+          showToast("⚠️ Бичлэг 15MB-аас бага хэмжээтэй байх эсвэл YouTube холбоос оруулна уу.");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          rates.companyIntroVideo = e.target.result || "";
+          populateAdminSettingsForm();
+          applyBrandAndThemeUI();
+          showToast("🎬 Танилцуулгын бичлэг орлоо!");
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+      populateAdminSettingsForm();
+      applyBrandAndThemeUI();
+    }
+
+    function clearAdminIntroMedia() {
+      rates.companyIntroImg = "";
+      rates.companyIntroVideo = "";
+      const urlInp = document.getElementById("adminIntroVideoUrlInput");
+      if (urlInp) urlInp.value = "";
+      populateAdminSettingsForm();
+      applyBrandAndThemeUI();
+      showToast("🗑️ Танилцуулгын зураг/бичлэг арилгагдлаа.");
+    }
+
+    function removeAdminLogo() {
+      rates.brandLogoUrl = "";
+      populateAdminSettingsForm();
+      applyBrandAndThemeUI();
+    }
+
+    function renderAdminMatColorsList() {
+      const wrap = document.getElementById("adminMatColorsList");
+      if (!wrap) return;
+      wrap.innerHTML = (rates.matColors || []).map((hex, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-950 border border-zinc-700 text-[11px]">
+          <span class="w-3.5 h-3.5 rounded-full border border-white/20" style="background:${hex}"></span>
+          <span class="font-mono">${hex}</span>
+          <button type="button" onclick="removeMatColorAt(${idx})" class="text-rose-400 font-bold ml-1">✕</button>
+        </span>
+      `).join("");
+    }
+
+    function addNewMatColorFromAdmin() {
+      const hex = document.getElementById("adminNewMatColorPicker")?.value || "#f59e0b";
+      if (!Array.isArray(rates.matColors)) rates.matColors = [...DEFAULT_RATES.matColors];
+      if (!rates.matColors.includes(hex)) rates.matColors.push(hex);
+      renderAdminMatColorsList();
+      renderMatColorSwatches();
+    }
+
+    function removeMatColorAt(idx) {
+      if (rates.matColors.length <= 1) return;
+      rates.matColors.splice(idx, 1);
+      renderAdminMatColorsList();
+      renderMatColorSwatches();
+    }
+
+    async function testTelegramConnection() {
+      const token = (document.getElementById("adminTgTokenInput")?.value || "").trim();
+      const chatId = (document.getElementById("adminTgChatIdInput")?.value || "").trim();
+      if (!token || !chatId) { showToast("⚠️ Bot Token болон Chat ID оруулна уу!"); return; }
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chatId, text: "✅ Сүлд Хийц ХХК — Telegram холболт амжилттай шалгагдлаа!" })
+        });
+        const data = await res.json();
+        if (data && data.ok) showToast("✅ Telegram амжилттай холбогдлоо!");
+        else showToast("⚠️ Telegram алдаа: Token эсвэл Chat ID шалгана уу.");
+      } catch (e) {
+        showToast("⚠️ Telegram холболт амжилтгүй боллоо.");
+      }
+    }
+
+    function saveAdminSettingsForm() {
+      rates.brandTitle = document.getElementById("adminBrandTitleInput").value.trim() || "СҮЛД ХИЙЦ ХХК";
+      rates.brandSubtitle = document.getElementById("adminBrandSubtitleInput").value.trim();
+      rates.adminPin = document.getElementById("adminPinCodeInput").value.trim() || "1234";
+      rates.fontFamily = document.getElementById("adminFontFamilySelect").value;
+      rates.bankName = document.getElementById("adminBankNameInput").value.trim();
+      rates.bankAccount = document.getElementById("adminBankAccountInput").value.trim();
+      rates.bankOwner = document.getElementById("adminBankOwnerInput").value.trim();
+      rates.printPerSqm = Number(document.getElementById("adminPrintSqmInput").value || 25000);
+      rates.glassPerSqm = Number(document.getElementById("adminGlassSqmInput").value || 18000);
+      rates.matPerSqm = Number(document.getElementById("adminMatSqmInput").value || 12000);
+      rates.laborFee = Number(document.getElementById("adminLaborFeeInput").value || 5000);
+      rates.companyIntro = document.getElementById("adminCompanyIntroInput").value.trim();
+      const vidUrl = (document.getElementById("adminIntroVideoUrlInput")?.value || "").trim();
+      if (vidUrl) rates.companyIntroVideo = vidUrl;
+      rates.companyAddress = document.getElementById("adminCompanyAddressInput").value.trim();
+      rates.companyPhone = document.getElementById("adminCompanyPhoneInput").value.trim();
+      rates.promoEnabled = Boolean(document.getElementById("adminPromoEnabledCheckbox")?.checked);
+      rates.promoTitle = document.getElementById("adminPromoTitleInput").value.trim() || DEFAULT_RATES.promoTitle;
+      rates.promoText = document.getElementById("adminPromoTextInput").value.trim() || DEFAULT_RATES.promoText;
+      rates.promoStartDate = (document.getElementById("adminPromoStartDateInput")?.value || "").trim();
+      rates.promoEndDate = (document.getElementById("adminPromoEndDateInput")?.value || "").trim();
+      rates.promoDiscountPercent = Math.max(0, Math.min(90, Number(document.getElementById("adminPromoDiscountPercentInput")?.value || 0)));
+      rates.facebookUrl = document.getElementById("adminFacebookUrlInput").value.trim();
+      rates.instagramUrl = document.getElementById("adminInstagramUrlInput").value.trim();
+      rates.tiktokUrl = document.getElementById("adminTiktokUrlInput").value.trim();
+      rates.youtubeUrl = document.getElementById("adminYoutubeUrlInput").value.trim();
+      rates.tgBotToken = document.getElementById("adminTgTokenInput").value.trim();
+      rates.tgChatId = document.getElementById("adminTgChatIdInput").value.trim();
+      rates.ghOwner = document.getElementById("ghOwnerInput").value.trim() || "ureleee";
+      rates.ghRepo = document.getElementById("ghRepoInput").value.trim() || "Hovd-beleg-dursgal-jaaz";
+      rates.ghToken = document.getElementById("ghTokenInput").value.trim();
+
+      applyBrandAndThemeUI();
+      renderMatColorSwatches();
+      recalculateAndRenderAll();
+      persistAllStudioState(true);
+      closeModal("adminSettingsModal");
+      showToast("💾 Бүх тохиргоо амжилттай хадгалагдлаа!");
+    }
+
+    function buildFullSelfContainedHtmlString() {
+      const clonedDoc = document.documentElement.cloneNode(true);
+
+      // Force close all modals in exported HTML so visitors never see open popups
+      const closedModals = [
+        "framePickerModal",
+        "matPickerModal",
+        "pinGateModal",
+        "orderSuccessModal",
+        "companyIntroModal",
+        "installHelpModal",
+        "wallpaperModal",
+        "zoomPreviewModal",
+        "quickItemEditorModal",
+        "orderHistoryModal",
+        "orderDetailModal",
+        "adminSettingsModal"
+      ];
+      closedModals.forEach(id => {
+        const el = clonedDoc.querySelector("#" + id);
+        if (el) el.classList.add("hidden");
+      });
+
+      const bodyEl = clonedDoc.querySelector("body");
+      if (bodyEl) bodyEl.classList.remove("edit-mode-active");
+      const editBanner = clonedDoc.querySelector("#editModeBanner");
+      if (editBanner) editBanner.classList.add("hidden");
+
+      // Clear customer inputs in exported HTML
+      ["custNameInput", "custPhoneInput", "custAddressInput"].forEach(id => {
+        const inp = clonedDoc.querySelector("#" + id);
+        if (inp) inp.setAttribute("value", "");
+      });
+
+      // Embed public studio config (strip ghToken for security, keep tgBotToken so customer orders send Telegram alerts)
+      const publicRates = { ...rates, ghToken: "", updatedAt: Date.now() };
+      const cleanSouvenirs = souvenirs.map(s => ({ ...s, cartQty: 0 }));
+      const payload = JSON.stringify({
+        updatedAt: publicRates.updatedAt,
+        rates: publicRates,
+        frames: frames,
+        matStyles: matStyles,
+        souvenirs: cleanSouvenirs
+      });
+
+      const cfgScript = clonedDoc.querySelector("#embeddedStudioConfig");
+      if (cfgScript) cfgScript.textContent = payload;
+
+      return "<!DOCTYPE html>\n" + clonedDoc.outerHTML;
+    }
+
+    function downloadSelfContainedHtml() {
+      const fullHtml = buildFullSelfContainedHtmlString();
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("⬇️ index.html файл татагдлаа!");
+    }
+
+    async function publishDirectlyToGitHub(isManual = false) {
+      const ownerInput = document.getElementById("ghOwnerInput");
+      const repoInput = document.getElementById("ghRepoInput");
+      const tokenInput = document.getElementById("ghTokenInput");
+
+      if (ownerInput && ownerInput.value.trim()) rates.ghOwner = ownerInput.value.trim();
+      if (repoInput && repoInput.value.trim()) rates.ghRepo = repoInput.value.trim();
+      if (tokenInput && tokenInput.value.trim()) rates.ghToken = tokenInput.value.trim();
+
+      const owner = (rates.ghOwner || "ureleee").trim();
+      const repo = (rates.ghRepo || "Hovd-beleg-dursgal-jaaz").trim();
+      const token = (rates.ghToken || "").trim();
+      const badge = document.getElementById("githubSyncStatusBadge");
+
+      if (!owner || !repo || !token) {
+        if (isManual) showToast("⚠️ GitHub Token (ghp_...) оруулна уу!");
+        return;
+      }
+      try { localStorage.setItem(STORAGE_KEYS.rates, JSON.stringify(rates)); } catch (e) {}
+
+      if (badge) { badge.textContent = "Нийтэлж байна..."; badge.className = "px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-bold"; }
+
+      try {
+        const publicRates = { ...rates, ghToken: "", updatedAt: Date.now() };
+        const cleanSouvenirs = souvenirs.map(s => ({ ...s, cartQty: 0 }));
+        const configPayloadStr = JSON.stringify({
+          updatedAt: publicRates.updatedAt,
+          rates: publicRates,
+          frames: frames,
+          matStyles: matStyles,
+          souvenirs: cleanSouvenirs
+        });
+
+        // 1. Publish lightweight studio-config.json first for instant updates on other phones
+        const cfgApiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/studio-config.json`;
+        let cfgSha = null;
+        const getCfgRes = await fetch(cfgApiUrl, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+        });
+        if (getCfgRes.ok) {
+          const existingCfg = await getCfgRes.json();
+          cfgSha = existingCfg.sha || null;
+        }
+        const cfgBody = {
+          message: `Fast sync studio-config (${new Date().toISOString()})`,
+          content: utf8ToBase64(configPayloadStr)
+        };
+        if (cfgSha) cfgBody.sha = cfgSha;
+        await fetch(cfgApiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(cfgBody)
+        });
+
+        // 2. Also update full index.html
+        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/index.html`;
+        let existingSha = null;
+        const getRes = await fetch(apiUrl, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+        });
+        if (getRes.ok) {
+          const existingData = await getRes.json();
+          existingSha = existingData.sha || null;
+        }
+
+        const htmlContent = buildFullSelfContainedHtmlString();
+        const bodyObj = {
+          message: `Update Suld Hiits Studio (${new Date().toISOString()})`,
+          content: utf8ToBase64(htmlContent)
+        };
+        if (existingSha) bodyObj.sha = existingSha;
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(bodyObj)
+        });
+
+        if (putRes.ok) {
+          if (badge) { badge.textContent = "✅ Нийтлэгдсэн"; badge.className = "px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold"; }
+          showToast("🚀 Вэб сайт амжилттай шинэчлэгдлээ!");
+        } else {
+          if (badge) { badge.textContent = "⚠️ Алдаа"; badge.className = "px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[11px] font-bold"; }
+          if (isManual) showToast("⚠️ GitHub нийтлэлт амжилтгүй — Token эрхээ шалгана уу.");
+        }
+      } catch (e) {
+        if (badge) badge.textContent = "⚠️ Алдаа";
+        if (isManual) showToast("⚠️ Интернет холболтоо шалгана уу.");
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 15. INITIALIZATION & GLOBAL WINDOW EXPORTS
+    // -----------------------------------------------------------------------
+    function openCompanyIntroModal() { openModal("companyIntroModal"); }
+    function openInstallHelpModal() { openModal("installHelpModal"); }
+    function openWallpaperModal() { openModal("wallpaperModal"); }
+
+    Object.assign(window, {
+      openModal,
+      closeModal,
+      openCompanyIntroModal,
+      openInstallHelpModal,
+      openWallpaperModal,
+      applyWallpaper,
+      handleCustomWallpaperUpload,
+      openZoomPreviewModal,
+      changeSouvenirCart,
+      selectFrameMoulding,
+      selectMatStyle,
+      selectMatColor,
+      handleMatPatternUpload,
+      removeMatPatternAt,
+      handleCustomerPhotoUpload,
+      clearCustomerPhoto,
+      setPresetDimensions,
+      recalculateAndRenderAll,
+      updateLiveFrameVisual,
+      toggleDeliveryAddressField,
+      copyBankAccountNumber,
+      handleReceiptUpload,
+      submitCustomerOrder,
+      requestProtectedAction,
+      verifyAdminPinStepOne,
+      verifyTelegramOtpStepTwo,
+      exitEditMode,
+      openQuickItemEditor,
+      handleQuickEditorFile,
+      saveQuickEditorItem,
+      deleteQuickEditorItem,
+      renderOrderHistoryItems,
+      openOrderDetailModal,
+      refreshAllOrdersNow,
+      clearAllOrders,
+      handleAdminLogoUpload,
+      removeAdminLogo,
+      handleAdminIntroMediaUpload,
+      clearAdminIntroMedia,
+      addNewMatColorFromAdmin,
+      removeMatColorAt,
+      testTelegramConnection,
+      saveAdminSettingsForm,
+      downloadSelfContainedHtml,
+      publishDirectlyToGitHub
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      forceCloseAllModals();
+      loadAllStudioState();
+      applyBrandAndThemeUI();
+      renderSouvenirsRow();
+      renderFramePaletteList();
+      renderMatStylesList();
+      renderMatColorSwatches();
+      recalculateAndRenderAll();
+      initSouvenirsSmoothDragScroll();
+      fetchLatestLiveConfigFromGitHub();
+
+      // Auto-sync when user switches back to the browser tab or unlocks phone
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) fetchLatestLiveConfigFromGitHub();
+      });
+      setInterval(fetchLatestLiveConfigFromGitHub, 20000);
+    });
+  </script>
+</body>
+</html>
