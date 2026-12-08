@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сүлд Хийц ХХК — Жааз & Бэлэг Дурсгал</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .frame-preview-box {
+      transition: all 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col">
+  <!-- Дээд цэс -->
+  <header class="sticky top-0 z-30 bg-zinc-900/95 backdrop-blur border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400 text-zinc-950 font-extrabold flex items-center justify-center shadow">
+          СХ
+        </div>
+        <div>
+          <h1 id="siteTitleDisplay" class="text-base sm:text-lg font-bold text-white leading-tight">
+            Сүлд Хийц ХХК — Жааз & Бэлэг Дурсгал
+          </h1>
+          <p id="siteSubtitleDisplay" class="text-xs text-zinc-400">
+            Ховд аймаг • Захиалгын студи
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="bgPickerBtn" type="button" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs sm:text-sm font-medium text-amber-300 border border-zinc-700 transition">
+          🎨 Арын фон
+        </button>
+        <button id="toggleAdminBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs sm:text-sm font-bold transition">
+          ⚙️ Админ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Мэдэгдлийн самбар -->
+  <div class="max-w-6xl w-full mx-auto px-4 pt-4">
+    <div id="statusBanner" class="hidden rounded-2xl px-4 py-3 text-sm font-medium border"></div>
+  </div>
+
+  <!-- Арын фон солих хэсэг -->
+  <section id="bgModalPanel" class="hidden max-w-6xl w-full mx-auto px-4 pt-3">
+    <div class="bg-zinc-900 border border-amber-400/30 rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-amber-300">🎨 Арын фон сонгох / солих</h2>
+        <button id="closeBgPanelBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300">
+          Хаах ✕
+        </button>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <button type="button" data-bg="bg-zinc-950" class="preset-bg-btn p-3 rounded-xl bg-zinc-950 border border-zinc-700 hover:border-amber-400 text-left text-xs">
+          <span class="block font-bold text-white">Харанхуй Карбон</span>
+          <span class="text-zinc-400">Үндсэн загвар</span>
+        </button>
+        <button type="button" data-bg="bg-slate-900" class="preset-bg-btn p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-400 text-left text-xs">
+          <span class="block font-bold text-white">Хөх Саарал</span>
+          <span class="text-slate-400">Зөөлөн студи</span>
+        </button>
+        <button type="button" data-bg="bg-stone-900" class="preset-bg-btn p-3 rounded-xl bg-stone-900 border border-stone-700 hover:border-amber-400 text-left text-xs">
+          <span class="block font-bold text-white">Модлог Бор</span>
+          <span class="text-stone-400">Жаазны өнгө</span>
+        </button>
+        <button type="button" data-bg="bg-neutral-900" class="preset-bg-btn p-3 rounded-xl bg-neutral-900 border border-neutral-700 hover:border-amber-400 text-left text-xs">
+          <span class="block font-bold text-white">Төвийг Сахисан</span>
+          <span class="text-neutral-400">Цэвэр хар</span>
+        </button>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="customBgUrlInput" type="url" placeholder="Зургийн линк (https://...) оруулах" class="flex-1 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white" />
+        <button id="applyCustomBgBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-sm font-bold">
+          Фон зураг тавих
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Админ самбар -->
+  <section id="adminPanel" class="hidden max-w-6xl w-full mx-auto px-4 pt-4">
+    <div class="bg-zinc-900 border border-amber-400/40 rounded-2xl p-4 sm:p-6 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
+        <div>
+          <h2 class="text-lg font-bold text-amber-300">⚙️ Админ тохиргоо & Захиалгын түүх</h2>
+          <p class="text-xs text-zinc-400">GitHub холболт, үнэ болон ирсэн захиалгуудыг удирдах хэсэг</p>
+        </div>
+        <button id="refreshOrdersBtn" type="button" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white">
+          🔄 Түүх шинэчлэх
+        </button>
+      </div>
+
+      <!-- Тохиргооны талбарууд -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">1м² жаазны суурь үнэ (₮)</label>
+          <input id="adminBasePriceInput" type="number" min="1000" step="1000" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">GitHub Owner</label>
+          <input id="ghOwnerInput" type="text" placeholder="KHovd" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white font-mono" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Repository нэр</label>
+          <input id="ghRepoInput" type="text" placeholder="Jaazaa" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white font-mono" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">GitHub Token (ghp_...)</label>
+          <input id="ghTokenInput" type="password" placeholder="ghp_..." class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-amber-400/40 text-sm text-amber-300 font-mono" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Telegram Chat ID</label>
+          <input id="adminTgChatIdInput" type="text" placeholder="8224829610" class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white font-mono" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Telegram Bot Token (заавал биш)</label>
+          <input id="adminTgTokenInput" type="password" placeholder="123456:ABC..." class="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white font-mono" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button id="saveAdminConfigBtn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-bold transition">
+          💾 Бүх тохиргоог хадгалах
+        </button>
+        <button id="publishToGitHubBtn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-sm font-bold transition">
+          🚀 Одоо Вэб Сайт руу Нийтлэх
+        </button>
+      </div>
+
+      <!-- Захиалгын түүх -->
+      <div class="space-y-3 pt-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white">📋 Захиалгын түүх (<span id="ordersCountBadge">0</span>)</h3>
+          <span id="ordersSyncStatus" class="text-xs text-zinc-400">Бэлэн</span>
+        </div>
+        <div id="ordersListContainer" class="space-y-2 max-h-80 overflow-y-auto pr-1">
+          <p class="text-xs text-zinc-500">Захиалга олдсонгүй.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Үндсэн агуулга: Жааз тооцоолуур & Захиалга -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Зүүн тал: Харагдах байдал -->
+    <section class="lg:col-span-6 bg-zinc-900/90 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between space-y-5">
+      <div>
+        <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 mb-2">
+          Урьдчилсан харагдац
+        </span>
+        <h2 class="text-xl font-bold text-white">Жаазны хэмжээ & загвар</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+          Өргөн, өндөр болон хүрээний өнгөө сонгож урьдчилсан үнээ бодоорой.
+        </p>
+      </div>
+
+      <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 min-h-[260px] flex items-center justify-center">
+        <div id="frameVisualBox" class="frame-preview-box border-8 border-amber-500 bg-zinc-900 rounded-lg p-6 text-center shadow-2xl w-52 h-40 flex flex-col items-center justify-center">
+          <p id="frameSizeLabel" class="text-sm font-bold text-amber-300">40 × 30 см</p>
+          <p id="frameStyleLabel" class="text-xs text-zinc-400 mt-1">Алтан хүрээ</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 text-center bg-zinc-950/80 border border-zinc-800 rounded-2xl p-3">
+        <div>
+          <p class="text-xs text-zinc-400">Талбай</p>
+          <p id="areaValueDisplay" class="text-sm font-bold text-white mt-0.5">0.12 м²</p>
+        </div>
+        <div>
+          <p class="text-xs text-zinc-400">Тоо ширхэг</p>
+          <p id="qtyValueDisplay" class="text-sm font-bold text-white mt-0.5">1 ш</p>
+        </div>
+        <div>
+          <p class="text-xs text-zinc-400">Нийт үнэ</p>
+          <p id="totalPriceDisplay" class="text-base font-extrabold text-amber-400 mt-0.5">0 ₮</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Баруун тал: Захиалгын маягт -->
+    <section class="lg:col-span-6 bg-zinc-900/90 border border-zinc-800 rounded-2xl p-5 space-y-4">
+      <h2 class="text-xl font-bold text-white">Захиалга илгээх</h2>
+
+      <form id="orderForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="widthCmInput" class="block text-xs text-zinc-400 mb-1">Өргөн (см)</label>
+            <input id="widthCmInput" type="number" min="10" max="300" value="40" required class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white" />
+          </div>
+          <div>
+            <label for="heightCmInput" class="block text-xs text-zinc-400 mb-1">Өндөр (см)</label>
+            <input id="heightCmInput" type="number" min="10" max="300" value="30" required class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="frameColorSelect" class="block text-xs text-zinc-400 mb-1">Хүрээний төрөл</label>
+            <select id="frameColorSelect" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white">
+              <option value="gold|Алтан хүрээ|border-amber-500">Алтан хүрээ (+15,000₮)</option>
+              <option value="wood|Байгалийн мод|border-amber-800">Байгалийн мод (+10,000₮)</option>
+              <option value="black|Матт хар|border-zinc-500">Матт хар (+8,000₮)</option>
+            </select>
+          </div>
+          <div>
+            <label for="qtyInput" class="block text-xs text-zinc-400 mb-1">Тоо ширхэг</label>
+            <input id="qtyInput" type="number" min="1" max="100" value="1" required class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="customerNameInput" class="block text-xs text-zinc-400 mb-1">Захиалагчийн нэр</label>
+            <input id="customerNameInput" type="text" placeholder="Жишээ: Бат-Эрдэнэ" required class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white" />
+          </div>
+          <div>
+            <label for="customerPhoneInput" class="block text-xs text-zinc-400 mb-1">Утасны дугаар</label>
+            <input id="customerPhoneInput" type="tel" placeholder="99112233" required class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label for="customerNoteInput" class="block text-xs text-zinc-400 mb-1">Нэмэлт тайлбар / Зургийн санаа</label>
+          <textarea id="customerNoteInput" rows="2" placeholder="Хүргэлтийн хаяг эсвэл нэмэлт хүсэлт..." class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-sm text-white"></textarea>
+        </div>
+
+        <button id="submitOrderBtn" type="submit" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-extrabold text-sm shadow-lg transition">
+          Захиалга илгээх
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-900 py-4 text-center text-xs text-zinc-500">
+    © <span id="yearSpan">2026</span> Сүлд Хийц ХХК. Бүх эрх хуулиар хамгаалагдсан.
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "suld_hiits_config_v1";
+    const ORDERS_STORAGE_KEY = "suld_hiits_orders_v1";
+
+    const DEFAULT_RATES = {
+      basePricePerSqm: 180000,
+      tgBotToken: "",
+      tgChatId: "8224829610",
+      ghOwner: "KHovd",
+      ghRepo: "Jaazaa",
+      ghToken: "",
+      bgClass: "bg-zinc-950",
+      bgImageUrl: ""
+    };
+
+    let rates = loadRates();
+    let ordersCache = loadOrders();
+
+    function loadRates() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_RATES };
+        return { ...DEFAULT_RATES, ...JSON.parse(raw) };
+      } catch (err) {
+        return { ...DEFAULT_RATES };
+      }
+    }
+
+    function saveRatesToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(rates));
+      } catch (err) {
+        // ignore storage quota errors
+      }
+    }
+
+    function loadOrders() {
+      try {
+        const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveOrdersToStorage() {
+      try {
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(ordersCache));
+      } catch (err) {
+        // ignore storage quota errors
+      }
+    }
+
+    function showBanner(message, type = "info") {
+      const banner = document.getElementById("statusBanner");
+      if (!banner) return;
+      banner.classList.remove(
+        "hidden",
+        "bg-emerald-950/90",
+        "border-emerald-500/50",
+        "text-emerald-200",
+        "bg-rose-950/90",
+        "border-rose-500/50",
+        "text-rose-200",
+        "bg-zinc-900",
+        "border-amber-400/40",
+        "text-amber-200"
+      );
+
+      if (type === "success") {
+        banner.classList.add("bg-emerald-950/90", "border-emerald-500/50", "text-emerald-200");
+      } else if (type === "error") {
+        banner.classList.add("bg-rose-950/90", "border-rose-500/50", "text-rose-200");
+      } else {
+        banner.classList.add("bg-zinc-900", "border-amber-400/40", "text-amber-200");
+      }
+      banner.textContent = message;
+    }
+
+    function getResolvedGitHubToken() {
+      return String(rates.ghToken || "").trim().replace(/[^\x21-\x7E]/g, "");
+    }
+
+    function encodeUtf8Base64(text) {
+      const bytes = new TextEncoder().encode(String(text));
+      let binary = "";
+      for (let i = 0; i < bytes.length; i += 1) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary);
+    }
+
+    function decodeUtf8Base64(base64Str) {
+      const clean = String(base64Str || "").replace(/\s+/g, "");
+      const binary = atob(clean);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 5500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function updateCalculatorPreview() {
+      const w = Math.max(10, Number(document.getElementById("widthCmInput").value) || 40);
+      const h = Math.max(10, Number(document.getElementById("heightCmInput").value) || 30);
+      const qty = Math.max(1, Number(document.getElementById("qtyInput").value) || 1);
+      const styleRaw = document.getElementById("frameColorSelect").value || "gold|Алтан хүрээ|border-amber-500";
+      const [, styleLabel, borderClass] = styleRaw.split("|");
+
+      const areaSqm = (w / 100) * (h / 100);
+      const frameAddon = styleRaw.startsWith("gold") ? 15000 : styleRaw.startsWith("wood") ? 10000 : 8000;
+      const unitPrice = Math.round(areaSqm * (Number(rates.basePricePerSqm) || 180000) + frameAddon);
+      const total = unitPrice * qty;
+
+      document.getElementById("frameSizeLabel").textContent = `${w} × ${h} см`;
+      document.getElementById("frameStyleLabel").textContent = styleLabel || "Жааз";
+      document.getElementById("areaValueDisplay").textContent = `${areaSqm.toFixed(2)} м²`;
+      document.getElementById("qtyValueDisplay").textContent = `${qty} ш`;
+      document.getElementById("totalPriceDisplay").textContent = `${total.toLocaleString("mn-MN")} ₮`;
+
+      const box = document.getElementById("frameVisualBox");
+      box.className = `frame-preview-box border-8 ${borderClass || "border-amber-500"} bg-zinc-900 rounded-lg p-6 text-center shadow-2xl flex flex-col items-center justify-center`;
+      const ratio = Math.min(1.5, Math.max(0.65, w / h));
+      box.style.width = `${Math.min(250, Math.max(140, Math.round(180 * ratio)))}px`;
+      box.style.height = `${Math.min(220, Math.max(120, Math.round(180 / ratio)))}px`;
+
+      return { w, h, qty, styleLabel, areaSqm, total };
+    }
+
+    function applyBackgroundState() {
+      document.body.className = `font-sans ${rates.bgClass || "bg-zinc-950"} text-zinc-100 min-h-screen flex flex-col`;
+      if (rates.bgImageUrl) {
+        document.body.style.backgroundImage = `linear-gradient(rgba(9,9,11,0.78), rgba(9,9,11,0.86)), url("${rates.bgImageUrl}")`;
+        document.body.style.backgroundSize = "cover";
+        document.body.style.backgroundPosition = "center";
+        document.body.style.backgroundAttachment = "fixed";
+      } else {
+        document.body.style.backgroundImage = "";
+      }
+    }
+
+    function syncAdminInputs() {
+      document.getElementById("adminBasePriceInput").value = rates.basePricePerSqm || 180000;
+      document.getElementById("ghOwnerInput").value = rates.ghOwner || "KHovd";
+      document.getElementById("ghRepoInput").value = rates.ghRepo || "Jaazaa";
+      document.getElementById("ghTokenInput").value = getResolvedGitHubToken();
+      document.getElementById("adminTgChatIdInput").value = rates.tgChatId || "8224829610";
+      document.getElementById("adminTgTokenInput").value = rates.tgBotToken || "";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderOrdersList() {
+      const container = document.getElementById("ordersListContainer");
+      const badge = document.getElementById("ordersCountBadge");
+      badge.textContent = String(ordersCache.length);
+
+      if (!ordersCache.length) {
+        container.innerHTML = `<p class="text-xs text-zinc-500">Одоогоор захиалга бүртгэгдээгүй байна.</p>`;
+        return;
+      }
+
+      container.innerHTML = ordersCache
+        .slice()
+        .reverse()
+        .map((ord) => `
+          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+            <div>
+              <span class="font-bold text-amber-300">${escapeHtml(ord.id || "SH")}</span>
+              <span class="text-white font-semibold ml-1">${escapeHtml(ord.customerName || "")}</span>
+              <span class="text-zinc-400 ml-1">(${escapeHtml(ord.phone || "")})</span>
+              <p class="text-zinc-400 mt-0.5">${escapeHtml(ord.summary || "")}</p>
+            </div>
+            <div class="text-right font-bold text-emerald-400">
+              ${Number(ord.total || 0).toLocaleString("mn-MN")} ₮
+            </div>
+          </div>
+        `)
+        .join("");
+    }
+
+    async function fetchLatestLiveConfigFromGitHub() {
+      const owner = (rates.ghOwner || "KHovd").trim();
+      const repo = (rates.ghRepo || "Jaazaa").trim();
+      if (!owner || !repo) return;
+
+      try {
+        const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/main/studio-config.json?t=${Date.now()}`;
+        const res = await fetchWithTimeout(rawUrl, {}, 4000);
+        if (!res.ok) return;
+        const remoteConfig = await res.json();
+        if (remoteConfig && typeof remoteConfig === "object") {
+          const keepToken = getResolvedGitHubToken();
+          rates = {
+            ...rates,
+            ...remoteConfig,
+            ghToken: remoteConfig.ghToken || keepToken
+          };
+          saveRatesToStorage();
+          applyBackgroundState();
+          updateCalculatorPreview();
+          syncAdminInputs();
+        }
+      } catch (err) {
+        // ignore network/missing file errors
+      }
+    }
+
+    async function refreshAllOrdersNow() {
+      const owner = (rates.ghOwner || "KHovd").trim();
+      const repo = (rates.ghRepo || "Jaazaa").trim();
+      const statusEl = document.getElementById("ordersSyncStatus");
+      if (!owner || !repo) return;
+
+      try {
+        if (statusEl) statusEl.textContent = "Татаж байна...";
+        const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/main/orders.json?t=${Date.now()}`;
+        const res = await fetchWithTimeout(rawUrl, {}, 4500);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            ordersCache = data;
+            saveOrdersToStorage();
+            renderOrdersList();
+            if (statusEl) statusEl.textContent = "Шинэчлэгдсэн";
+            return;
+          }
+        }
+        renderOrdersList();
+        if (statusEl) statusEl.textContent = "Локал түүх";
+      } catch (err) {
+        renderOrdersList();
+        if (statusEl) statusEl.textContent = "Оффлайн / Локал";
+      }
+    }
+
+    async function syncOrderToGitHubOrdersJson(newOrderObj) {
+      const owner = String(rates.ghOwner || "KHovd").trim();
+      const repo = String(rates.ghRepo || "Jaazaa").trim();
+      const token = getResolvedGitHubToken();
+      if (!owner || !repo || !token) return { ok: false, reason: "token_missing" };
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/orders.json`;
+        let sha = "";
+        let existingOrders = Array.isArray(ordersCache) ? [...ordersCache] : [];
+
+        const getRes = await fetchWithTimeout(apiUrl, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+        }, 5000);
+
+        if (getRes.ok) {
+          const fileJson = await getRes.json();
+          sha = fileJson.sha || "";
+          if (fileJson.content) {
+            const decoded = JSON.parse(decodeUtf8Base64(fileJson.content));
+            if (Array.isArray(decoded)) existingOrders = decoded;
+          }
+        } else if (getRes.status === 401 || getRes.status === 403) {
+          return { ok: false, reason: `GitHub эрх/Token алдаа (${getRes.status})` };
+        }
+
+        const mergedById = new Map();
+        [...existingOrders, newOrderObj].forEach((item) => {
+          if (item && item.id) mergedById.set(item.id, item);
+        });
+        const finalOrders = Array.from(mergedById.values());
+
+        const putRes = await fetchWithTimeout(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: `Add order ${newOrderObj.id}`,
+            content: encodeUtf8Base64(JSON.stringify(finalOrders, null, 2)),
+            ...(sha ? { sha } : {})
+          })
+        }, 5500);
+
+        if (!putRes.ok) {
+          return { ok: false, reason: `GitHub хадгалах алдаа (${putRes.status})` };
+        }
+        return { ok: true, orders: finalOrders };
+      } catch (err) {
+        return { ok: false, reason: err && err.name === "AbortError" ? "Хугацаа хэтэрлээ" : "Сүлжээний алдаа" };
+      }
+    }
+
+    async function publishConfigToGitHub() {
+      const owner = String(rates.ghOwner || "KHovd").trim();
+      const repo = String(rates.ghRepo || "Jaazaa").trim();
+      const token = getResolvedGitHubToken();
+
+      if (!owner || !repo) {
+        showBanner("GitHub Owner болон Repository нэрийг оруулна уу.", "error");
+        return;
+      }
+      if (!token) {
+        showBanner("GitHub Token оруулсны дараа нийтлэх боломжтой.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("publishToGitHubBtn");
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Нийтэлж байна...";
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/studio-config.json`;
+        let sha = "";
+        const checkRes = await fetchWithTimeout(apiUrl, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+        }, 5000);
+
+        if (checkRes.status === 401 || checkRes.status === 403) {
+          showBanner(`GitHub эрх эсвэл Token буруу байна (${checkRes.status}).`, "error");
+          return;
+        }
+
+        if (checkRes.ok) {
+          const existing = await checkRes.json();
+          sha = existing.sha || "";
+        }
+
+        const payloadToSave = {
+          basePricePerSqm: rates.basePricePerSqm,
+          tgChatId: rates.tgChatId,
+          ghOwner: owner,
+          ghRepo: repo,
+          bgClass: rates.bgClass,
+          bgImageUrl: rates.bgImageUrl,
+          updatedAt: new Date().toISOString()
+        };
+
+        const putRes = await fetchWithTimeout(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: `Sync studio-config (${new Date().toISOString()})`,
+            content: encodeUtf8Base64(JSON.stringify(payloadToSave, null, 2)),
+            ...(sha ? { sha } : {})
+          })
+        }, 5500);
+
+        if (putRes.ok) {
+          showBanner(`Вэб сайт (${owner}/${repo}) руу тохиргоо амжилттай нийтлэгдлээ!`, "success");
+        } else {
+          showBanner(`GitHub хариу алдаа (${putRes.status}). Token болон репозиторийн эрхийг шалгана уу.`, "error");
+        }
+      } catch (err) {
+        const msg = err && err.name === "AbortError" ? "Хугацаа хэтэрлээ." : "Сүлжээний алдаа гарлаа.";
+        showBanner(`Нийтлэхэд алдаа гарлаа: ${msg}`, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+
+    function bindEvents() {
+      ["widthCmInput", "heightCmInput", "frameColorSelect", "qtyInput"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateCalculatorPreview);
+        document.getElementById(id).addEventListener("change", updateCalculatorPreview);
+      });
+
+      document.getElementById("bgPickerBtn").addEventListener("click", () => {
+        document.getElementById("bgModalPanel").classList.toggle("hidden");
+      });
+      document.getElementById("closeBgPanelBtn").addEventListener("click", () => {
+        document.getElementById("bgModalPanel").classList.add("hidden");
+      });
+
+      document.querySelectorAll(".preset-bg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          rates.bgClass = btn.getAttribute("data-bg") || "bg-zinc-950";
+          rates.bgImageUrl = "";
+          saveRatesToStorage();
+          applyBackgroundState();
+          showBanner("Арын фон амжилттай солигдлоо.", "success");
+        });
+      });
+
+      document.getElementById("applyCustomBgBtn").addEventListener("click", () => {
+        const url = document.getElementById("customBgUrlInput").value.trim();
+        if (!url) {
+          showBanner("Зургийн холбоос оруулна уу.", "error");
+          return;
+        }
+        rates.bgImageUrl = url;
+        saveRatesToStorage();
+        applyBackgroundState();
+        showBanner("Арын фон зураг амжилттай тавигдлаа.", "success");
+      });
+
+      document.getElementById("toggleAdminBtn").addEventListener("click", () => {
+        const panel = document.getElementById("adminPanel");
+        panel.classList.toggle("hidden");
+        if (!panel.classList.contains("hidden")) {
+          syncAdminInputs();
+          refreshAllOrdersNow();
+        }
+      });
+
+      document.getElementById("refreshOrdersBtn").addEventListener("click", refreshAllOrdersNow);
+
+      document.getElementById("saveAdminConfigBtn").addEventListener("click", () => {
+        rates.basePricePerSqm = Math.max(1000, Number(document.getElementById("adminBasePriceInput").value) || 180000);
+        rates.ghOwner = (document.getElementById("ghOwnerInput").value || "KHovd").trim();
+        rates.ghRepo = (document.getElementById("ghRepoInput").value || "Jaazaa").trim();
+        rates.ghToken = (document.getElementById("ghTokenInput").value || "").trim();
+        rates.tgChatId = (document.getElementById("adminTgChatIdInput").value || "8224829610").trim();
+        rates.tgBotToken = (document.getElementById("adminTgTokenInput").value || "").trim();
+
+        saveRatesToStorage();
+        updateCalculatorPreview();
+        showBanner("Бүх тохиргоо хадгалагдлаа.", "success");
+      });
+
+      document.getElementById("publishToGitHubBtn").addEventListener("click", publishConfigToGitHub);
+
+      document.getElementById("orderForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById("submitOrderBtn");
+        const prevBtnText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "⏳ Илгээж байна...";
+
+        try {
+          const calc = updateCalculatorPreview();
+          const customerName = document.getElementById("customerNameInput").value.trim();
+          const phone = document.getElementById("customerPhoneInput").value.trim();
+          const note = document.getElementById("customerNoteInput").value.trim();
+
+          const newOrder = {
+            id: `SH-${Math.floor(100000 + Math.random() * 900000)}`,
+            customerName,
+            phone,
+            summary: `${calc.w}×${calc.h} см, ${calc.styleLabel}, ${calc.qty} ш${note ? ` (${note})` : ""}`,
+            total: calc.total,
+            createdAt: new Date().toISOString()
+          };
+
+          ordersCache.push(newOrder);
+          saveOrdersToStorage();
+          renderOrdersList();
+
+          const syncResult = await syncOrderToGitHubOrdersJson(newOrder);
+          if (syncResult && syncResult.ok && Array.isArray(syncResult.orders)) {
+            ordersCache = syncResult.orders;
+            saveOrdersToStorage();
+            renderOrdersList();
+          }
+
+          document.getElementById("orderForm").reset();
+          updateCalculatorPreview();
+          if (syncResult && syncResult.ok) {
+            showBanner(`🎉 Захиалга (${newOrder.id}) амжилттай илгээгдэж хадгалагдлаа!`, "success");
+          } else {
+            showBanner(`🎉 Захиалга (${newOrder.id}) локалд хадгалагдлаа (${syncResult && syncResult.reason ? syncResult.reason : "GitHub тохиргоо шалгана уу"}).`, "info");
+          }
+        } catch (err) {
+          showBanner("Захиалга хадгалахад алдаа гарлаа.", "error");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = prevBtnText;
+        }
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("yearSpan").textContent = String(new Date().getFullYear());
+      applyBackgroundState();
+      updateCalculatorPreview();
+      syncAdminInputs();
+      renderOrdersList();
+      bindEvents();
+      fetchLatestLiveConfigFromGitHub();
+      refreshAllOrdersNow();
+    });
+  </script>
+</body>
+</html>
